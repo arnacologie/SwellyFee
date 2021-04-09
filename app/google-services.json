@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "618563531555",
+    "project_id": "swellyfee",
+    "storage_bucket": "swellyfee.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:618563531555:android:0a794997547abbab555296",
+        "android_client_info": {
+          "package_name": "com.simonmatthias.swellyfee"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "618563531555-ffde0c2dqeuf9lftjl0lhold5cd5bkqd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcab8wTcHRANy1Rv92PM1kAi2UHFAVMF8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "618563531555-ffde0c2dqeuf9lftjl0lhold5cd5bkqd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
