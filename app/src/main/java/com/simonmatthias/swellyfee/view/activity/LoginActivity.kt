@@ -1,17 +1,18 @@
-package com.simonmatthias.swellyfee
+package com.simonmatthias.swellyfee.view.activity
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import androidx.appcompat.app.AppCompatActivity
+import com.simonmatthias.swellyfee.R
 import kotlinx.android.synthetic.main.activity_login.*
+import org.jetbrains.anko.startActivity
 
-class RegistrationActivity : AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_registration)
-
+        setContentView(R.layout.activity_login)
         supportActionBar?.hide()
 
         constraintLayout.setOnTouchListener(object : View.OnTouchListener {
@@ -23,5 +24,5 @@ class RegistrationActivity : AppCompatActivity() {
         })
     }
 
-    fun getBackToLoginActivity(view: View) = finish()
+    fun gotoRegistrationActivity(view: View) = startActivity<RegistrationActivity>()
 }
