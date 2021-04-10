@@ -9,8 +9,7 @@ import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
 import com.simonmatthias.swellyfee.presenter.MainPresenter
 import com.simonmatthias.swellyfee.view.MainView
 import io.reactivex.rxjava3.core.Observable
-import org.jetbrains.anko.intentFor
-import org.jetbrains.anko.startActivity
+import org.jetbrains.anko.*
 
 class MainActivity : AppCompatActivity(), MainView {
 
@@ -26,8 +25,8 @@ class MainActivity : AppCompatActivity(), MainView {
     }
 
     override fun render(userWrapper: FirebaseUserWrapper) {
-        if (!userWrapper.isNull()) startActivity(intentFor<SearchActivity>("userWrapper" to userWrapper))
-        else startActivity<LoginActivity>()
+        if (!userWrapper.isNull()) startActivity(intentFor<SearchActivity>("userWrapper" to userWrapper).newTask().clearTask())
+        else startActivity(intentFor<LoginActivity>().newTask().clearTask())
     }
 
     fun goToLoginActivity(view: View) = startActivity<LoginActivity>()

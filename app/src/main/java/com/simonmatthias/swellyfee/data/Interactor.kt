@@ -6,6 +6,7 @@ import io.reactivex.rxjava3.core.Observable
 
 interface Interactor {
     fun isUserConnected() : Observable<FirebaseUserWrapper>
-    fun createUser(userName:String, userPassword:String) : Observable<FirebaseUserWrapper>
+    fun createUser(minimalUserInfo: MinimalUserInfo) : Observable<FirebaseUserWrapper>
+    fun logOut() : Observable<FirebaseUserWrapper>
     fun loginUser(userName:String, userPassword:String) : Observable<Unit>
 }

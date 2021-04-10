@@ -6,7 +6,7 @@ import timber.log.Timber
 import timber.log.Timber.DebugTree
 
 
-class App : Application() {
+class SwellyFee : Application() {
 
     override fun onCreate() {
         super.onCreate()
