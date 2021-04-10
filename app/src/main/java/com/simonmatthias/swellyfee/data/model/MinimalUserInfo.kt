@@ -4,7 +4,7 @@ import android.os.Parcel
 import android.os.Parcelable
 
 data class MinimalUserInfo(
-    val userName: String,
+    val userName: String?,
     val userEmail: String,
     val userPassword: String
 )

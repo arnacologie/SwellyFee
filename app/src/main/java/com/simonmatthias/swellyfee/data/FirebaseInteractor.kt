@@ -28,10 +28,6 @@ class FirebaseInteractor : Interactor {
                     } else {
                         Timber.d(task.exception, "createUserWithEmail:failure")
                         emitter.onNext(FirebaseUserWrapper(auth.currentUser))
-                        /* Toast.makeText(
-                             baseContext, "Authentication failed.",
-                             Toast.LENGTH_SHORT
-                         ).show()*/
                     }
                 }
 
@@ -44,7 +40,18 @@ class FirebaseInteractor : Interactor {
         }.map<FirebaseUserWrapper> { FirebaseUserWrapper(auth.currentUser) }
     }
 
-    override fun loginUser(userName: String, userPassword: String): Observable<Unit> {
-        TODO("Not yet implemented")
+    override fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<FirebaseUserWrapper> {
+        return Observable.create{emitter ->
+            auth.signInWithEmailAndPassword(minimalUserInfo.userEmail, minimalUserInfo.userPassword)
+                .addOnCompleteListener{ task ->
+                    if (task.isSuccessful) {
+                        Timber.d("signInWithEmail:success")
+                        emitter.onNext(FirebaseUserWrapper(auth.currentUser))
+                    } else {
+                        Timber.d("signInWithEmail:failure")
+                        emitter.onNext(FirebaseUserWrapper(auth.currentUser))
+                    }
+                }
+        }
     }
 }

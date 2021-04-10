@@ -8,5 +8,5 @@ interface Interactor {
     fun isUserConnected() : Observable<FirebaseUserWrapper>
     fun createUser(minimalUserInfo: MinimalUserInfo) : Observable<FirebaseUserWrapper>
     fun logOut() : Observable<FirebaseUserWrapper>
-    fun loginUser(userName:String, userPassword:String) : Observable<Unit>
+    fun loginUser(minimalUserInfo: MinimalUserInfo) : Observable<FirebaseUserWrapper>
 }

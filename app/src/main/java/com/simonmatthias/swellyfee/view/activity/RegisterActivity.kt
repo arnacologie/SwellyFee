@@ -11,15 +11,12 @@ import com.simonmatthias.swellyfee.data.FirebaseInteractor
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
 import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
 import com.simonmatthias.swellyfee.databinding.ActivityRegistrationBinding
-import com.simonmatthias.swellyfee.presenter.MainPresenter
 import com.simonmatthias.swellyfee.presenter.RegisterPresenter
 import com.simonmatthias.swellyfee.snack
 import com.simonmatthias.swellyfee.view.RegisterView
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import org.jetbrains.anko.intentFor
-import org.jetbrains.anko.startActivity
-import org.jetbrains.anko.toast
 import timber.log.Timber
 
 
@@ -57,10 +54,10 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
             val userEmail = binding.userEmailET.text.toString().trim()
             val password = binding.passwordET.text.toString()
             val passwordConfirmation = binding.passwordConfirmationET.text.toString()
-            Timber.d(userEmail)
+
             if (userName.isNotBlank()
                 && userEmail.isNotBlank()
-                && password.isNotBlank()
+                && password.isNotEmpty()
                 && password == passwordConfirmation
             ) {
                 publishSubject.onNext(MinimalUserInfo(userName, userEmail, password))
@@ -75,7 +72,7 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
 
     override fun render(userWrapper: FirebaseUserWrapper) {
         if (!userWrapper.isNull()) startActivity(intentFor<SearchActivity>("userWrapper" to userWrapper))
-        else toast("L'authentication a échoué.")
+        else showMessage("L'authentication a échoué.")
     }
 
     private fun showMessage(msg: String) {

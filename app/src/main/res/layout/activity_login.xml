@@ -22,7 +22,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.0"
-        app:srcCompat="@drawable/login_bg" />
+        app:srcCompat="@drawable/login2_bg" />
 
     <TextView
         android:id="@+id/titleT"
@@ -51,7 +51,7 @@
         android:inputType="textPersonName"
         android:paddingLeft="10dp"
         android:textColor="@color/white"
-        android:textColorHint="#AFFF"
+        android:textColorHint="#BFFF"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
@@ -70,7 +70,7 @@
         android:paddingLeft="10dp"
         android:hint="Mot de passe"
         android:textColor="@color/white"
-        android:textColorHint="#AFFF"
+        android:textColorHint="#BFFF"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
@@ -96,7 +96,6 @@
         android:layout_marginTop="32dp"
         android:background="@drawable/login_background"
         android:fontFamily="@font/roboto"
-        android:onClick="login"
         android:inputType="textPersonName"
         android:text="Se connecter"
         android:textColor="@color/white"
