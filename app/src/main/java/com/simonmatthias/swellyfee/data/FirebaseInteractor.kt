@@ -2,13 +2,21 @@ package com.simonmatthias.swellyfee.data
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
+import com.google.firebase.auth.ktx.userProfileChangeRequest
 import com.google.firebase.ktx.Firebase
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
 import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
 import io.reactivex.rxjava3.core.Observable
 import timber.log.Timber
 
-class FirebaseInteractor : Interactor {
+interface FirebaseInteractorInterface {
+    fun isUserConnected() : Observable<FirebaseUserWrapper>
+    fun createUser(minimalUserInfo: MinimalUserInfo) : Observable<FirebaseUserWrapper>
+    fun logOut() : Observable<FirebaseUserWrapper>
+    fun loginUser(minimalUserInfo: MinimalUserInfo) : Observable<FirebaseUserWrapper>
+}
+
+class FirebaseInteractorImpl : FirebaseInteractorInterface {
 
     private val auth: FirebaseAuth = Firebase.auth
 
@@ -24,7 +32,18 @@ class FirebaseInteractor : Interactor {
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         Timber.d("createUserWithEmail:success")
-                        emitter.onNext(FirebaseUserWrapper(auth.currentUser))
+                        val profileUpdates = userProfileChangeRequest {
+                            displayName = minimalUserInfo.userName
+                        }
+                        auth.currentUser!!.updateProfile(profileUpdates)
+                            .addOnCompleteListener { task ->
+                                if (task.isSuccessful) {
+                                    Timber.d("User profile updated.")
+                                    emitter.onNext(FirebaseUserWrapper(auth.currentUser))
+                                } else {
+                                    emitter.onNext(FirebaseUserWrapper(auth.currentUser))
+                                }
+                            }
                     } else {
                         Timber.d(task.exception, "createUserWithEmail:failure")
                         emitter.onNext(FirebaseUserWrapper(auth.currentUser))

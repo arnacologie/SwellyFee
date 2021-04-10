@@ -4,7 +4,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import com.simonmatthias.swellyfee.R
-import com.simonmatthias.swellyfee.data.FirebaseInteractor
+import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
 import com.simonmatthias.swellyfee.presenter.MainPresenter
 import com.simonmatthias.swellyfee.view.MainView
@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity(), MainView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        presenter = MainPresenter(FirebaseInteractor())
+        presenter = MainPresenter(FirebaseInteractorImpl())
         presenter.bind(this)
     }
 

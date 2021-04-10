@@ -1,15 +1,14 @@
 package com.simonmatthias.swellyfee.presenter
 
-import com.simonmatthias.swellyfee.data.FirebaseInteractor
+import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
 import com.simonmatthias.swellyfee.view.LoginView
-import com.simonmatthias.swellyfee.view.SearchView
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import timber.log.Timber
 
-class LoginPresenter(private val firebaseInteractor: FirebaseInteractor) {
+class LoginPresenter(private val firebaseInteractor: FirebaseInteractorImpl) {
     private val compositeDisposable = CompositeDisposable()
     private lateinit var view: LoginView
 

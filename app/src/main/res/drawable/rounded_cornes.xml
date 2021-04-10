@@ -4,7 +4,7 @@
     android:shape="rectangle"
     android:padding="10dp">
 
-    <solid android:color="#AFFF" />
+    <solid android:color="@color/m_white_transparent" />
     <corners
         android:bottomRightRadius="10dp"
         android:bottomLeftRadius="10dp"

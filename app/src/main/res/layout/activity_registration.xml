@@ -9,7 +9,6 @@
     android:focusableInTouchMode="true"
     tools:context=".view.activity.RegisterActivity">
 
-
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="wrap_content"
@@ -49,12 +48,12 @@
         android:inputType="textPersonName"
         android:paddingLeft="10dp"
         android:textColor="@color/white"
-        android:textColorHint="#AFFF"
+        android:textColorHint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageButton" />
-    
+
     <EditText
         android:id="@+id/userEmailET"
         android:layout_width="350dp"
@@ -68,11 +67,32 @@
         android:inputType="textEmailAddress"
         android:paddingLeft="10dp"
         android:textColor="@color/white"
-        android:textColorHint="#AFFF"
+        android:textColorHint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/userNameET" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/autoCompleteCardView"
+        android:layout_width="360dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:cardBackgroundColor="#AFFF"
+        app:cardCornerRadius="10dp"
+        app:cardPreventCornerOverlap="true"
+        app:cardUseCompatPadding="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/userEmailET">
+
+        <fragment
+            android:id="@+id/autocomplete_fragment"
+            android:name="com.google.android.libraries.places.widget.AutocompleteSupportFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:layout_editor_absoluteY="309dp" />
+    </androidx.cardview.widget.CardView>
 
     <EditText
         android:id="@+id/passwordET"
@@ -87,11 +107,11 @@
         android:inputType="textPassword"
         android:paddingLeft="10dp"
         android:textColor="@color/white"
-        android:textColorHint="#AFFF"
+        android:textColorHint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/userEmailET" />
+        app:layout_constraintTop_toBottomOf="@+id/autoCompleteCardView" />
 
     <EditText
         android:id="@+id/passwordConfirmationET"
@@ -106,7 +126,7 @@
         android:inputType="textPassword"
         android:paddingLeft="10dp"
         android:textColor="@color/white"
-        android:textColorHint="#AFFF"
+        android:textColorHint="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
@@ -121,6 +141,7 @@
         android:fontFamily="@font/roboto"
         android:inputType="textPersonName"
         android:text="S'inscrire"
+        android:focusable="false"
         android:textColor="@color/white"
         android:textSize="19dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -135,6 +156,7 @@
         android:layout_marginStart="68dp"
         android:layout_marginTop="44dp"
         android:fontFamily="@font/roboto"
+        android:focusable="false"
         android:text="Déjà un compte?"
         android:textColor="#AFFF"
         android:textSize="20dp"
@@ -142,19 +164,21 @@
         app:layout_constraintTop_toBottomOf="@+id/registerBtn" />
 
     <TextView
-        android:id="@+id/textView8"
+        android:id="@+id/goSignInTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:onClick="getBackToLoginActivity"
         android:layout_marginTop="44dp"
         android:fontFamily="@font/roboto"
         android:text="Connecte-toi"
+        android:focusable="false"
         android:textColor="@color/orange"
         android:textSize="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.045"
         app:layout_constraintStart_toEndOf="@+id/textView3"
         app:layout_constraintTop_toBottomOf="@+id/registerBtn" />
+
+
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

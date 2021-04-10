@@ -7,18 +7,16 @@ import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.snackbar.Snackbar
 import com.simonmatthias.swellyfee.action
-import com.simonmatthias.swellyfee.data.FirebaseInteractor
+import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
 import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
 import com.simonmatthias.swellyfee.databinding.ActivityLoginBinding
 import com.simonmatthias.swellyfee.presenter.LoginPresenter
-import com.simonmatthias.swellyfee.presenter.RegisterPresenter
 import com.simonmatthias.swellyfee.snack
 import com.simonmatthias.swellyfee.view.LoginView
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import org.jetbrains.anko.*
-import timber.log.Timber
 
 class LoginActivity : AppCompatActivity(), LoginView {
 
@@ -35,7 +33,7 @@ class LoginActivity : AppCompatActivity(), LoginView {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        presenter = LoginPresenter(FirebaseInteractor())
+        presenter = LoginPresenter(FirebaseInteractorImpl())
         presenter.bind(this)
         supportActionBar?.hide()
 
@@ -53,7 +51,7 @@ class LoginActivity : AppCompatActivity(), LoginView {
             if (userEmail.isNotBlank()
                 && password.isNotEmpty()
             ) {
-                publishSubject.onNext(MinimalUserInfo(null, userEmail, password))
+                publishSubject.onNext(MinimalUserInfo(null, null, userEmail, password))
             } else {
                 showMessage("Champ(s) vide(s)")
             }
@@ -77,6 +75,7 @@ class LoginActivity : AppCompatActivity(), LoginView {
 
     override fun onStop() {
         presenter.unbind()
+
         super.onStop()
     }
 

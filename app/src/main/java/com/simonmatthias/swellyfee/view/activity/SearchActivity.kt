@@ -3,13 +3,10 @@ package com.simonmatthias.swellyfee.view.activity
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
-import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.action
-import com.simonmatthias.swellyfee.data.FirebaseInteractor
+import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
-import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
 import com.simonmatthias.swellyfee.databinding.ActivitySearchBinding
-import com.simonmatthias.swellyfee.presenter.RegisterPresenter
 import com.simonmatthias.swellyfee.presenter.SearchPresenter
 import com.simonmatthias.swellyfee.snack
 import com.simonmatthias.swellyfee.view.SearchView
@@ -28,7 +25,7 @@ class SearchActivity : AppCompatActivity(), SearchView {
         super.onCreate(savedInstanceState)
         binding = ActivitySearchBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        presenter = SearchPresenter(FirebaseInteractor())
+        presenter = SearchPresenter(FirebaseInteractorImpl())
         presenter.bind(this)
         if (intent.extras != null) {
             val userWrapper = intent.extras!!.getParcelable<FirebaseUserWrapper>("userWrapper")
