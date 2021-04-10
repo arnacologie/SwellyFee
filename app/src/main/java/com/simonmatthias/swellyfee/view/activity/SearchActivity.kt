@@ -4,17 +4,20 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
-import kotlinx.android.synthetic.main.activity_search.*
+import com.simonmatthias.swellyfee.databinding.ActivitySearchBinding
 
 class SearchActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivitySearchBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_search)
+        binding = ActivitySearchBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
         if (intent.extras != null) {
             val userWrapper = intent.extras!!.getParcelable<FirebaseUserWrapper>("userWrapper")
-            "${userWrapper?.user?.uid}\n\nWelcome ${userWrapper?.user?.displayName}!".also { welcomeTV.text = it }
+            "${userWrapper?.user?.uid}\n\nWelcome ${userWrapper?.user?.displayName}!".also { binding.welcomeTV.text = it }
         }
     }
 }
