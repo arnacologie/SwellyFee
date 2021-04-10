@@ -1,0 +1,41 @@
+package com.simonmatthias.swellyfee.view.activity
+
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.View
+import com.simonmatthias.swellyfee.R
+import com.simonmatthias.swellyfee.data.FirebaseInteractor
+import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
+import com.simonmatthias.swellyfee.presenter.MainPresenter
+import com.simonmatthias.swellyfee.view.MainView
+import io.reactivex.rxjava3.core.Observable
+import org.jetbrains.anko.intentFor
+import org.jetbrains.anko.startActivity
+
+class MainActivity : AppCompatActivity(), MainView {
+
+    override fun isUserConnectedIntent(): Observable<Unit> = Observable.just(Unit)
+
+    private lateinit var presenter: MainPresenter
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        presenter = MainPresenter(FirebaseInteractor())
+        presenter.bind(this)
+    }
+
+    override fun render(userWrapper: FirebaseUserWrapper) {
+        if (!userWrapper.isNull()) startActivity(intentFor<SearchActivity>("userWrapper" to userWrapper))
+        else startActivity<LoginActivity>()
+    }
+
+    fun goToLoginActivity(view: View) = startActivity<LoginActivity>()
+
+    override fun onStop() {
+        presenter.unbind()
+        super.onStop()
+    }
+
+}
+

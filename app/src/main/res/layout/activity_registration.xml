@@ -2,13 +2,12 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/constraintLayout"
+    android:id="@+id/registrationLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clickable="true"
     android:focusable="true"
     android:focusableInTouchMode="true"
-    tools:context=".RegistrationActivity">
+    tools:context=".view.activity.RegistrationActivity">
 
 
     <ImageView
@@ -38,45 +37,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:id="@+id/editTextTextPersonName6"
-        android:layout_width="350dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/rounded_cornes"
-        android:drawableStart="@drawable/ic_baseline_mail_outline_32"
-        android:drawablePadding="7dp"
-        android:fontFamily="@font/roboto"
-        android:hint="Email"
-        android:inputType="textPersonName"
-        android:paddingLeft="10dp"
-        android:textColor="@color/white"
-        android:textColorHint="#AFFF"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName" />
-
-    <EditText
-        android:id="@+id/editTextTextPersonName4"
-        android:layout_width="350dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="20dp"
-        android:background="@drawable/rounded_cornes"
-        android:drawableStart="@drawable/ic_baseline_lock_32"
-        android:drawablePadding="7dp"
-        android:fontFamily="@font/roboto"
-        android:hint="Mot de passe"
-        android:inputType="textPassword"
-        android:paddingLeft="10dp"
-        android:textColor="@color/white"
-        android:textColorHint="#AFFF"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName6" />
-
-    <EditText
-        android:id="@+id/editTextTextPersonName"
+        android:id="@+id/userNameET"
         android:layout_width="350dp"
         android:layout_height="60dp"
         android:layout_marginTop="32dp"
@@ -93,10 +54,47 @@
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageButton" />
-
+    
+    <EditText
+        android:id="@+id/userEmailET"
+        android:layout_width="350dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes"
+        android:drawableStart="@drawable/ic_baseline_mail_outline_32"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        android:paddingLeft="10dp"
+        android:textColor="@color/white"
+        android:textColorHint="#AFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.491"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/userNameET" />
 
     <EditText
-        android:id="@+id/editTextTextPersonName2"
+        android:id="@+id/passwordET"
+        android:layout_width="350dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes"
+        android:drawableStart="@drawable/ic_baseline_lock_32"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Mot de passe"
+        android:inputType="textPassword"
+        android:paddingLeft="10dp"
+        android:textColor="@color/white"
+        android:textColorHint="#AFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.491"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/userEmailET" />
+
+    <EditText
+        android:id="@+id/passwordConfirmationET"
         android:layout_width="350dp"
         android:layout_height="60dp"
         android:layout_marginTop="20dp"
@@ -112,24 +110,24 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName4" />
+        app:layout_constraintTop_toBottomOf="@+id/passwordET" />
 
     <Button
-        android:id="@+id/editTextTextPersonName3"
+        android:id="@+id/registerBtn"
         android:layout_width="350dp"
         android:layout_height="60dp"
         android:layout_marginTop="28dp"
         android:background="@drawable/login_background"
         android:fontFamily="@font/roboto"
-        android:onClick="registration"
         android:inputType="textPersonName"
         android:text="S'inscrire"
+        android:onClick="registration"
         android:textColor="@color/white"
         android:textSize="19dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName2" />
+        app:layout_constraintTop_toBottomOf="@+id/passwordConfirmationET" />
 
     <TextView
         android:id="@+id/textView3"
@@ -143,7 +141,7 @@
         android:textColor="#AFFF"
         android:textSize="20dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName3" />
+        app:layout_constraintTop_toBottomOf="@+id/registerBtn" />
 
     <TextView
         android:id="@+id/textView8"
@@ -158,7 +156,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.045"
         app:layout_constraintStart_toEndOf="@+id/textView3"
-        app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName3" />
+        app:layout_constraintTop_toBottomOf="@+id/registerBtn" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
