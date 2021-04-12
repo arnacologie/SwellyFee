@@ -1,4 +1,4 @@
-package com.simonmatthias.swellyfee.view.activity
+package com.simonmatthias.swellyfee.view.fragment
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -14,10 +14,10 @@ private const val ARG_PARAM2 = "param2"
 
 /**
  * A simple [Fragment] subclass.
- * Use the [DeliveryFragment.newInstance] factory method to
+ * Use the [ShipmentFragment.newInstance] factory method to
  * create an instance of this fragment.
  */
-class DeliveryFragment : Fragment() {
+class ShipmentFragment : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
@@ -35,7 +35,7 @@ class DeliveryFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_delivery, container, false)
+        return inflater.inflate(R.layout.fragment_shipment, container, false)
     }
 
     companion object {
@@ -45,12 +45,12 @@ class DeliveryFragment : Fragment() {
          *
          * @param param1 Parameter 1.
          * @param param2 Parameter 2.
-         * @return A new instance of fragment DeliveryFragment.
+         * @return A new instance of fragment ShipmentFragment.
          */
         // TODO: Rename and change types and number of parameters
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
-            DeliveryFragment().apply {
+            ShipmentFragment().apply {
                 arguments = Bundle().apply {
                     putString(ARG_PARAM1, param1)
                     putString(ARG_PARAM2, param2)
