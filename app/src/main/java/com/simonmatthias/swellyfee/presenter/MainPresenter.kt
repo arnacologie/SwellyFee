@@ -2,6 +2,7 @@ package com.simonmatthias.swellyfee.presenter
 
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
+import com.simonmatthias.swellyfee.domain.AuthState
 import com.simonmatthias.swellyfee.view.MainView
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -27,7 +28,7 @@ class MainPresenter(private val firebaseInteractor: FirebaseInteractorImpl) {
         .doOnNext { Timber.d("Intent: check if user is connected") }
         .subscribeOn(AndroidSchedulers.mainThread())
         .observeOn(Schedulers.io())
-        .flatMap<FirebaseUserWrapper> { firebaseInteractor.isUserConnected() }
+        .flatMap<AuthState> { firebaseInteractor.isUserConnected() }
         .subscribe{view.render(it)}
 
 }

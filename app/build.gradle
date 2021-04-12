@@ -40,6 +40,8 @@ android {
 dependencies {
     //RxBinding
     implementation 'com.jakewharton.rxbinding4:rxbinding:4.0.0'
+    //Cloud Firestore
+    implementation 'com.google.firebase:firebase-firestore-ktx:22.1.2'
     //FirebaseAuth
     implementation 'com.google.firebase:firebase-auth-ktx:20.0.4'
     implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'

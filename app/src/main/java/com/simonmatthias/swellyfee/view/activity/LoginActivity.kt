@@ -8,15 +8,16 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.snackbar.Snackbar
 import com.simonmatthias.swellyfee.action
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
-import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
 import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
 import com.simonmatthias.swellyfee.databinding.ActivityLoginBinding
+import com.simonmatthias.swellyfee.domain.AuthState
 import com.simonmatthias.swellyfee.presenter.LoginPresenter
 import com.simonmatthias.swellyfee.snack
 import com.simonmatthias.swellyfee.view.LoginView
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import org.jetbrains.anko.*
+import org.jetbrains.anko.appcompat.v7.toolbar
 
 class LoginActivity : AppCompatActivity(), LoginView {
 
@@ -33,10 +34,9 @@ class LoginActivity : AppCompatActivity(), LoginView {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        supportActionBar?.hide()
         presenter = LoginPresenter(FirebaseInteractorImpl())
         presenter.bind(this)
-        supportActionBar?.hide()
-
         binding.loginLayout.setOnTouchListener { _, _ ->
             if (currentFocus != null) {
                 val imm: InputMethodManager =
@@ -61,9 +61,13 @@ class LoginActivity : AppCompatActivity(), LoginView {
 
     fun gotoRegistrationActivity(view: View) = startActivity<RegisterActivity>()
 
-    override fun render(userWrapper: FirebaseUserWrapper) {
-        if (!userWrapper.isNull()) startActivity(intentFor<SearchActivity>("userWrapper" to userWrapper).newTask().clearTask())
-        else showMessage("Identifiants incorrects")
+    override fun render(authState: AuthState) {
+        when (authState) {
+            is AuthState.DataState -> startActivity(
+                intentFor<SearchActivity>("userWrapper" to authState.swellyUser).newTask().clearTask()
+            )
+            is AuthState.ErrorState -> showMessage("Identifiants incorrects")
+        }
     }
 
     private fun showMessage(msg: String) {
@@ -75,7 +79,6 @@ class LoginActivity : AppCompatActivity(), LoginView {
 
     override fun onStop() {
         presenter.unbind()
-
         super.onStop()
     }
 

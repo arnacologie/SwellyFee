@@ -3,7 +3,6 @@ package com.simonmatthias.swellyfee.view.activity
 import android.annotation.SuppressLint
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.view.Gravity
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageView
@@ -18,9 +17,9 @@ import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.action
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.CityCountry
-import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
-import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
+import com.simonmatthias.swellyfee.data.model.SwellyUser
 import com.simonmatthias.swellyfee.databinding.ActivityRegistrationBinding
+import com.simonmatthias.swellyfee.domain.AuthState
 import com.simonmatthias.swellyfee.presenter.RegisterPresenter
 import com.simonmatthias.swellyfee.snack
 import com.simonmatthias.swellyfee.view.RegisterView
@@ -37,9 +36,9 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
 
     private lateinit var binding: ActivityRegistrationBinding
 
-    private val publishSubject: PublishSubject<MinimalUserInfo> = PublishSubject.create()
+    private val publishSubject: PublishSubject<SwellyUser> = PublishSubject.create()
 
-    override fun registerUserIntent(): Observable<MinimalUserInfo> = publishSubject
+    override fun registerUserIntent(): Observable<SwellyUser> = publishSubject
 
     lateinit var presenter: RegisterPresenter
 
@@ -51,6 +50,7 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
         presenter = RegisterPresenter(FirebaseInteractorImpl())
         presenter.bind(this)
         supportActionBar?.hide()
+
         var cityCountry: CityCountry? = null;
         binding.registrationLayout.setOnTouchListener { _, _ ->
             if (currentFocus != null) {
@@ -73,7 +73,14 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
                 && password.isNotEmpty()
                 && password == passwordConfirmation
             ) {
-                publishSubject.onNext(MinimalUserInfo(userName, cityCountry, userEmail, password))
+                publishSubject.onNext(
+                    SwellyUser(
+                        name = userName,
+                        location = cityCountry,
+                        email = userEmail,
+                        password = password
+                    )
+                )
             } else {
                 showMessage("Champ(s) vide(s) ou mots de passe différents")
             }
@@ -117,9 +124,13 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
 
     }
 
-    override fun render(userWrapper: FirebaseUserWrapper) {
-        if (!userWrapper.isNull()) startActivity(intentFor<SearchActivity>("userWrapper" to userWrapper).newTask().clearTask())
-        else showMessage("L'authentication a échoué.")
+    override fun render(authState: AuthState) {
+        when (authState) {
+            is AuthState.DataState -> startActivity(
+                intentFor<SearchActivity>("userWrapper" to authState.swellyUser).newTask().clearTask()
+            )
+            is AuthState.ErrorState -> showMessage("L'authentication a échoué.")
+        }
     }
 
     private fun showMessage(msg: String) {
