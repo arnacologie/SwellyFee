@@ -14,7 +14,7 @@
         android:orientation="horizontal">
 
         <ImageView
-            android:id="@+id/imageView2"
+            android:id="@+id/photoImgV"
             android:layout_width="140dp"
             android:layout_height="140dp"
             android:scaleType="centerCrop"
@@ -28,8 +28,9 @@
                 android:id="@+id/titleTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="12dp"
                 android:layout_marginTop="12dp"
+                android:textColor="@color/black"
                 android:text="Colis"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -38,18 +39,20 @@
                 android:id="@+id/weightTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="150dp"
+                android:textColor="@color/black"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="5dp"
                 android:text="10 kg"
-                app:layout_constraintBaseline_toBaselineOf="@+id/titleTV"
-                app:layout_constraintStart_toEndOf="@+id/titleTV" />
+                app:layout_constraintEnd_toStartOf="@+id/favoriteImgV"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <ImageView
                 android:id="@+id/favoriteImgV"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:layout_marginStart="4dp"
                 android:layout_marginTop="7dp"
-                app:layout_constraintStart_toEndOf="@+id/weightTV"
+                android:layout_marginEnd="7dp"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_baseline_favorite_border_48" />
 
@@ -57,11 +60,14 @@
                 android:id="@+id/destinationATV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
                 android:text="Ivry-Sur-Seine\nFrance"
+                android:textColor="@color/black"
                 android:textSize="10sp"
                 app:layout_constraintBottom_toBottomOf="@+id/imageView5"
                 app:layout_constraintEnd_toStartOf="@+id/imageView5"
                 app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintHorizontal_chainStyle="spread_inside"
                 app:layout_constraintStart_toEndOf="@+id/imageView4"
                 app:layout_constraintTop_toTopOf="@+id/imageView5" />
 
@@ -70,7 +76,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
+                android:layout_marginEnd="17dp"
                 android:text="Daloa\nCôte d'Ivoire"
+                android:textColor="@color/black"
                 android:textSize="10sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -81,9 +89,8 @@
                 android:id="@+id/imageView4"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
+                android:layout_marginStart="17dp"
                 app:layout_constraintBottom_toBottomOf="@+id/destinationATV"
-                app:layout_constraintEnd_toStartOf="@+id/destinationATV"
-                app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/destinationATV"
                 app:srcCompat="@drawable/ic_baseline_location_on_48" />
@@ -105,6 +112,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="7dp"
                 android:layout_marginBottom="7dp"
+                android:textColor="@color/black"
                 android:text="Il y a 8 heures"
                 android:textSize="8sp"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -114,42 +122,43 @@
                 android:id="@+id/totalWeightPriceTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:layout_marginEnd="20dp"
                 android:layout_marginBottom="7dp"
+                android:textColor="@color/black"
                 android:text="20€"
                 android:textSize="11sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/imageView6" />
+                app:layout_constraintEnd_toStartOf="@+id/imageView7" />
 
             <TextView
                 android:id="@+id/deliveryPriceTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:textColor="@color/black"
+                android:layout_marginEnd="7dp"
                 android:layout_marginBottom="7dp"
                 android:text="20€"
                 android:textSize="11sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/imageView7" />
+                app:layout_constraintEnd_toEndOf="parent" />
 
             <ImageView
                 android:id="@+id/imageView6"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:layout_marginStart="95dp"
                 android:layout_marginBottom="7dp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/publishDateTV"
+                app:layout_constraintEnd_toStartOf="@+id/totalWeightPriceTV"
                 app:srcCompat="@drawable/bag_carry_on" />
 
             <ImageView
                 android:id="@+id/imageView7"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:layout_marginStart="16dp"
+                android:layout_marginEnd="5dp"
                 android:layout_marginBottom="7dp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/totalWeightPriceTV"
+                app:layout_constraintEnd_toStartOf="@+id/deliveryPriceTV"
                 app:srcCompat="@drawable/cash_multiple" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
