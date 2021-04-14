@@ -8,21 +8,20 @@ import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.firestore.ktx.toObject
 import com.google.firebase.ktx.Firebase
 import com.simonmatthias.swellyfee.data.model.*
-import com.simonmatthias.swellyfee.domain.AuthState
 import com.simonmatthias.swellyfee.domain.SwellyState
 import io.reactivex.rxjava3.core.Observable
 import timber.log.Timber
 
 interface FirebaseInteractorInterface {
-    fun isUserConnected(): Observable<AuthState>
-    fun createUser(swellyUser: SwellyUser): Observable<AuthState>
-    fun updateProfile(authState: AuthState): Observable<AuthState>
-    fun setupNewUser(authState: AuthState): Observable<AuthState>
+    fun isUserConnected(): Observable<SwellyState>
+    fun createUser(swellyUser: SwellyUser): Observable<SwellyState>
+    fun updateProfile(swellyUser: SwellyState): Observable<SwellyState>
+    fun setupNewUser(swellyUser: SwellyState): Observable<SwellyState>
     fun addDelivery(deliveryAd: DeliveryAd): Observable<SwellyState>
     fun addShipment(shipmentAd: ShipmentAd): Observable<SwellyState>
     //fun getDataListByCity(cityCountry: CityCountry): Observable<SwellyState>
-    fun logOut(): Observable<AuthState>
-    fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<AuthState>
+    fun logOut(): Observable<SwellyState>
+    fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<SwellyState>
 }
 
 class FirebaseInteractorImpl : FirebaseInteractorInterface {
@@ -30,11 +29,11 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
     private val auth: FirebaseAuth = Firebase.auth
     private val db: FirebaseFirestore = Firebase.firestore
 
-    override fun isUserConnected(): Observable<AuthState> {
+    override fun isUserConnected(): Observable<SwellyState> {
         val user = auth.currentUser
         return if (user != null)
             Observable.just(
-                AuthState.DataState(
+                SwellyState.SwellyUserState(
                     swellyUser = SwellyUser(
                         uid = user.uid,
                         name = user.displayName
@@ -42,12 +41,12 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
                 )
             )
         else
-            Observable.just(AuthState.ErrorState("Erreur: Utilisateur non connecté"))
+            Observable.just(SwellyState.ErrorState("Erreur: Utilisateur non connecté"))
 
     }
 
-    override fun createUser(swellyUser: SwellyUser): Observable<AuthState> {
-        return Observable.create<AuthState> { emitter ->
+    override fun createUser(swellyUser: SwellyUser): Observable<SwellyState> {
+        return Observable.create<SwellyState> { emitter ->
             auth.createUserWithEmailAndPassword(
                 swellyUser.email.toString(),
                 swellyUser.password.toString()
@@ -55,43 +54,43 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         Timber.d("createUserWithEmail:success")
-                        emitter.onNext(AuthState.DataState(swellyUser.copy(uid = auth.currentUser?.uid)))
+                        emitter.onNext(SwellyState.SwellyUserState(swellyUser.copy(uid = auth.currentUser?.uid)))
                     } else {
                         Timber.d(task.exception, "createUserWithEmail:failure")
-                        emitter.onNext(AuthState.ErrorState("Erreur lors de la création du compte"))
+                        emitter.onNext(SwellyState.ErrorState("Erreur lors de la création du compte"))
                     }
                 }
         }
     }
 
-    override fun updateProfile(authState: AuthState): Observable<AuthState> {
-        return if (authState is AuthState.DataState) {
-            Observable.create<AuthState> { emitter ->
+    override fun updateProfile(swellyState:  SwellyState): Observable<SwellyState> {
+        return if (swellyState is SwellyState.SwellyUserState) {
+            Observable.create<SwellyState> { emitter ->
                 val profileUpdates = userProfileChangeRequest {
-                    displayName = authState.swellyUser.name
+                    displayName = swellyState.swellyUser.name
                 }
                 auth.currentUser!!.updateProfile(profileUpdates)
                     .addOnCompleteListener { task ->
                         if (task.isSuccessful) {
                             Timber.d("User profile updated.")
-                            emitter.onNext(AuthState.DataState(authState.swellyUser.copy(password = null)))
+                            emitter.onNext(SwellyState.SwellyUserState(swellyState.swellyUser.copy(password = null)))
                         } else {
-                            emitter.onNext(AuthState.ErrorState("Erreur lors de la création du compte"))
+                            emitter.onNext(SwellyState.ErrorState("Erreur lors de la création du compte"))
                         }
                     }
 
             }
-        } else Observable.just(authState)
+        } else Observable.just(swellyState)
     }
 
-    override fun setupNewUser(authState: AuthState): Observable<AuthState> {
-        return if (authState is AuthState.DataState) {
+    override fun setupNewUser(swellyState: SwellyState): Observable<SwellyState> {
+        return if (swellyState is SwellyState.SwellyUserState) {
             Observable.create { emitter ->
-                db.collection("users").document(authState.swellyUser.uid.toString())
-                    .set(authState.swellyUser)
-                emitter.onNext(authState)
+                db.collection("users").document(swellyState.swellyUser.uid.toString())
+                    .set(swellyState.swellyUser)
+                emitter.onNext(swellyState)
             }
-        } else Observable.just(authState)
+        } else Observable.just(swellyState)
     }
 
     override fun addDelivery(deliveryAd: DeliveryAd): Observable<SwellyState> {
@@ -133,16 +132,16 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
     }
 
 
-    override fun logOut(): Observable<AuthState> {
-        return Observable.create<AuthState> { emitter ->
+    override fun logOut(): Observable<SwellyState> {
+        return Observable.create<SwellyState> { emitter ->
             auth.signOut().also {
-                emitter.onNext(AuthState.ErrorState("Vous êtes déconnecté!"))
+                emitter.onNext(SwellyState.FinishState)
             }
         }
     }
 
     //TODO change addOnSuccessListener to addCompleteListener
-    override fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<AuthState> {
+    override fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<SwellyState> {
         return Observable.create { emitter ->
             auth.signInWithEmailAndPassword(minimalUserInfo.userEmail, minimalUserInfo.userPassword)
                 .addOnCompleteListener { task ->
@@ -153,12 +152,12 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
                                 val swellyUser = documentSnapshot.toObject<SwellyUser>()
                                 if (swellyUser != null) {
                                     Timber.d("SwellyUser: $swellyUser")
-                                    emitter.onNext(AuthState.DataState(swellyUser))
-                                } else emitter.onNext(AuthState.ErrorState("Erreur loginUser"))
+                                    emitter.onNext(SwellyState.SwellyUserState(swellyUser))
+                                } else emitter.onNext(SwellyState.ErrorState("Erreur loginUser"))
                             }
                     } else {
                         Timber.d("signInWithEmail:failure")
-                        emitter.onNext(AuthState.ErrorState("Erreur loginUser"))
+                        emitter.onNext(SwellyState.ErrorState("Erreur loginUser"))
                     }
                 }
         }

@@ -1,8 +1,7 @@
 package com.simonmatthias.swellyfee.presenter
 
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
-import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
-import com.simonmatthias.swellyfee.domain.AuthState
+import com.simonmatthias.swellyfee.domain.SwellyState
 import com.simonmatthias.swellyfee.view.SearchView
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -28,13 +27,13 @@ class SearchPresenter(private val firebaseInteractor: FirebaseInteractorImpl) {
         .doOnNext { Timber.d("Intent: log out the user") }
         .subscribeOn(AndroidSchedulers.mainThread())
         .observeOn(Schedulers.io())
-        .flatMap<AuthState> { firebaseInteractor.logOut() }
+        .flatMap<SwellyState> { firebaseInteractor.logOut() }
         .subscribe{view.render(it)}
 
     private fun observerGetDataListByCityIntent() = view.getDataListByCityIntent()
         .doOnNext { Timber.d("Intent: log out the user") }
         .subscribeOn(AndroidSchedulers.mainThread())
         .observeOn(Schedulers.io())
-        .flatMap<AuthState> { firebaseInteractor.logOut() }
+        .flatMap<SwellyState> { firebaseInteractor.logOut() }
         .subscribe{view.render(it)}
 }

@@ -1,28 +1,21 @@
 package com.simonmatthias.swellyfee.view.fragment
 
-import android.graphics.Color
-import android.graphics.Typeface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.TableLayout
 import androidx.fragment.app.Fragment
 import com.google.android.gms.common.api.Status
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.api.model.TypeFilter
 import com.google.android.libraries.places.widget.AutocompleteSupportFragment
 import com.google.android.libraries.places.widget.listener.PlaceSelectionListener
-import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
 import com.simonmatthias.swellyfee.R
-import com.simonmatthias.swellyfee.action
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.CityCountry
 import com.simonmatthias.swellyfee.databinding.FragmentSearchBinding
-import com.simonmatthias.swellyfee.domain.AuthState
+import com.simonmatthias.swellyfee.domain.SwellyState
 import com.simonmatthias.swellyfee.presenter.SearchPresenter
 import com.simonmatthias.swellyfee.view.activity.LoginActivity
 import com.simonmatthias.swellyfee.view.adapter.SearchPageAdapter
@@ -31,7 +24,6 @@ import io.reactivex.rxjava3.subjects.PublishSubject
 import org.jetbrains.anko.*
 import org.jetbrains.anko.support.v4.intentFor
 import timber.log.Timber
-import java.util.*
 
 
 class SearchFragment : Fragment(), com.simonmatthias.swellyfee.view.SearchView {
@@ -126,10 +118,10 @@ class SearchFragment : Fragment(), com.simonmatthias.swellyfee.view.SearchView {
         fun newInstance(): SearchFragment = SearchFragment()
     }
 
-    override fun render(authState: AuthState) {
-        when (authState) {
-            is AuthState.ErrorState -> startActivity(
-                intentFor<LoginActivity>("userWrapper" to authState.message).newTask().clearTask()
+    override fun render(swellyState: SwellyState) {
+        when (swellyState) {
+            is SwellyState.FinishState -> startActivity(
+                intentFor<LoginActivity>().newTask().clearTask()
             )
         }
     }

@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatDelegate
 import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
-import com.simonmatthias.swellyfee.domain.AuthState
+import com.simonmatthias.swellyfee.domain.SwellyState
 import com.simonmatthias.swellyfee.presenter.MainPresenter
 import com.simonmatthias.swellyfee.view.PrepView
 import io.reactivex.rxjava3.core.Observable
@@ -26,12 +26,12 @@ class PrepActivity : AppCompatActivity(), PrepView {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
     }
 
-    override fun render(authState: AuthState) {
-        when (authState) {
-            is AuthState.DataState -> startActivity(
+    override fun render(swellyState: SwellyState) {
+        when (swellyState) {
+            is SwellyState.SwellyUserState -> startActivity(
                 intentFor<MainActivity>().newTask().clearTask()
             )
-            is AuthState.ErrorState -> startActivity(intentFor<LoginActivity>().newTask().clearTask())
+            is SwellyState.ErrorState -> startActivity(intentFor<LoginActivity>().newTask().clearTask())
         }
     }
 

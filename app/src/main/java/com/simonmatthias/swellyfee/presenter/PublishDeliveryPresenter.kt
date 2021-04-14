@@ -1,9 +1,7 @@
 package com.simonmatthias.swellyfee.presenter
 
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
-import com.simonmatthias.swellyfee.domain.AuthState
 import com.simonmatthias.swellyfee.domain.SwellyState
-import com.simonmatthias.swellyfee.view.PrepView
 import com.simonmatthias.swellyfee.view.PublishDeliveryView
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable

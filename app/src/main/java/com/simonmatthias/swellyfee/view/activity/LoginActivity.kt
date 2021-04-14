@@ -10,7 +10,7 @@ import com.simonmatthias.swellyfee.action
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
 import com.simonmatthias.swellyfee.databinding.ActivityLoginBinding
-import com.simonmatthias.swellyfee.domain.AuthState
+import com.simonmatthias.swellyfee.domain.SwellyState
 import com.simonmatthias.swellyfee.presenter.LoginPresenter
 import com.simonmatthias.swellyfee.snack
 import com.simonmatthias.swellyfee.view.LoginView
@@ -60,12 +60,12 @@ class LoginActivity : AppCompatActivity(), LoginView {
 
     fun gotoRegistrationActivity(view: View) = startActivity<RegisterActivity>()
 
-    override fun render(authState: AuthState) {
-        when (authState) {
-            is AuthState.DataState -> startActivity(
-                intentFor<MainActivity>("userWrapper" to authState.swellyUser).newTask().clearTask()
+    override fun render(swellyState: SwellyState) {
+        when (swellyState) {
+            is SwellyState.SwellyUserState -> startActivity(
+                intentFor<MainActivity>("userWrapper" to swellyState.swellyUser).newTask().clearTask()
             )
-            is AuthState.ErrorState -> showMessage("Identifiants incorrects")
+            is SwellyState.ErrorState -> showMessage("Identifiants incorrects")
         }
     }
 

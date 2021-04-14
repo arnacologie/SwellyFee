@@ -1,8 +1,7 @@
 package com.simonmatthias.swellyfee.presenter
 
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
-import com.simonmatthias.swellyfee.data.model.FirebaseUserWrapper
-import com.simonmatthias.swellyfee.domain.AuthState
+import com.simonmatthias.swellyfee.domain.SwellyState
 import com.simonmatthias.swellyfee.view.LoginView
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
@@ -28,6 +27,6 @@ class LoginPresenter(private val firebaseInteractor: FirebaseInteractorImpl) {
         .doOnNext { Timber.d("Intent: signIn the user") }
         .subscribeOn(AndroidSchedulers.mainThread())
         .observeOn(Schedulers.io())
-        .flatMap<AuthState> { firebaseInteractor.loginUser(it) }
+        .flatMap<SwellyState> { firebaseInteractor.loginUser(it) }
         .subscribe{view.render(it)}
 }
