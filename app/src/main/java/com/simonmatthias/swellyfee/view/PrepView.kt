@@ -6,7 +6,7 @@ import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
 import com.simonmatthias.swellyfee.domain.AuthState
 import io.reactivex.rxjava3.core.Observable
 
-interface MainView {
+interface PrepView {
     fun render(authState: AuthState)
     fun isUserConnectedIntent() : Observable<Unit>
 }

@@ -1,5 +1,6 @@
 package com.simonmatthias.swellyfee.data.model
 
+import java.io.Serializable
 import java.util.*
 
 data class Comment(
@@ -8,4 +9,4 @@ data class Comment(
     val title: String,
     val description: String,
     val date: Date
-)
+) :Serializable

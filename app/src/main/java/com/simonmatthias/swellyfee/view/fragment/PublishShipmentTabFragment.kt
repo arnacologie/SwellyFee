@@ -1,60 +1,212 @@
-package com.simonmatthias.swellyfee.view.fragment
 
+import android.app.DatePickerDialog
+import android.app.DatePickerDialog.OnDateSetListener
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.google.android.gms.common.api.Status
+import com.google.android.libraries.places.api.model.Place
+import com.google.android.libraries.places.api.model.TypeFilter
+import com.google.android.libraries.places.widget.AutocompleteSupportFragment
+import com.google.android.libraries.places.widget.listener.PlaceSelectionListener
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.Timestamp
 import com.simonmatthias.swellyfee.R
+import com.simonmatthias.swellyfee.action
+import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
+import com.simonmatthias.swellyfee.data.model.CityCountry
+import com.simonmatthias.swellyfee.data.model.ShipmentAd
+import com.simonmatthias.swellyfee.databinding.FragmentPublishShipmentTabBinding
+import com.simonmatthias.swellyfee.domain.SwellyState
+import com.simonmatthias.swellyfee.presenter.PublishShipmentPresenter
+import com.simonmatthias.swellyfee.snack
+import com.simonmatthias.swellyfee.view.PublishShipmentView
+import com.simonmatthias.swellyfee.view.activity.MainActivity
+import io.reactivex.rxjava3.core.Observable
+import io.reactivex.rxjava3.subjects.PublishSubject
+import timber.log.Timber
+import java.text.SimpleDateFormat
+import java.util.*
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [PublishShipmentTabFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class PublishShipmentTabFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+class PublishShipmentTabFragment : Fragment(), PublishShipmentView{
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private var _binding: FragmentPublishShipmentTabBinding? = null
+    private val binding get() = _binding!!
+    private val publishSubject: PublishSubject<ShipmentAd> = PublishSubject.create()
+    lateinit var presenter: PublishShipmentPresenter
+    private var cityCountryA: CityCountry? = null
+    private var cityCountryB: CityCountry? = null
+    private var date: Date? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_publish_shipment_tab, container, false)
+        _binding = FragmentPublishShipmentTabBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        presenter = PublishShipmentPresenter(FirebaseInteractorImpl())
+        presenter.bind(this)
+        childFragmentManager.beginTransaction()
+            .replace(
+                R.id.countryA,
+                AutocompleteSupportFragment(), "countryA"
+            )
+            .addToBackStack(AutocompleteSupportFragment::class.java.name)
+            .replace(
+                R.id.countryB,
+                AutocompleteSupportFragment(), "countryB"
+            )
+            .addToBackStack(AutocompleteSupportFragment::class.java.name)
+            .commit()
+
+
+        binding.apply {
+            val cal = Calendar.getInstance(TimeZone.getDefault())
+            pickDateBtn.setOnClickListener {
+                val datePicker = activity?.let {
+                    DatePickerDialog(
+                        it,
+                        R.style.ThemeOverlay_AppCompat, datePickerListener,
+                        cal[Calendar.YEAR],
+                        cal[Calendar.MONTH],
+                        cal[Calendar.DAY_OF_MONTH]
+                    )
+                }
+                datePicker?.setTitle("Veuillez choisir une date")
+                datePicker?.setCancelable(false)
+                datePicker?.show()
+                }
+            floatingActionButton.setOnClickListener {
+                if (cityCountryA != null && cityCountryB != null && date!=null && maxWeightET.text.isNotBlank() && dateTV.text.isNotBlank()
+                ) {
+                    publishSubject.onNext(
+                        ShipmentAd(
+                            destination = cityCountryA to cityCountryB,
+                            flightDate = date,
+                            publishDate = Timestamp.now().toDate(),
+                            maxWeight = maxWeightET.text.toString().toInt(),
+                            favoriteCount = 0
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    override fun render(swellyState: SwellyState) {
+        when (swellyState) {
+            is SwellyState.FinishState -> {
+                (requireActivity() as MainActivity).findViewById<BottomNavigationView>(
+                    R.id.bottomNavigation
+                ).selectedItemId = R.id.search;
+            }
+            is SwellyState.ErrorState -> showMessage(swellyState.message)
+        }
+    }
+
+    override fun addShipmentIntent(): Observable<ShipmentAd> = publishSubject
+
+    private fun showMessage(msg: String) {
+        binding.scrollView.snack((msg), Snackbar.LENGTH_LONG) {
+            action("OK") {
+            }
+        }
     }
 
     companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment PublishShipmentTabFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            PublishShipmentTabFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+        fun newInstance() : PublishShipmentTabFragment = PublishShipmentTabFragment()
+    }
+
+    override fun onAttachFragment(childFragment: Fragment) {
+        super.onAttachFragment(childFragment)
+        if (childFragment is AutocompleteSupportFragment) {
+            childFragment.apply {
+                setTypeFilter(TypeFilter.CITIES)
+                setPlaceFields(
+                    listOf(
+                        Place.Field.ID,
+                        Place.Field.NAME,
+                        Place.Field.ADDRESS_COMPONENTS
+                    )
+                )
+
+                when (childFragment.tag) {
+                    "countryA" -> {
+                        setHint("Ville de provenance")
+                        setOnPlaceSelectedListener(object : PlaceSelectionListener {
+                            override fun onPlaceSelected(place: Place) {
+                                // TODO: Get info about the selected place.
+                                val city =
+                                    place.addressComponents?.asList()?.first()?.name.toString()
+                                val country =
+                                    place.addressComponents?.asList()?.get(3)?.name.toString()
+                                val countryInitials =
+                                    place.addressComponents?.asList()?.get(3)?.shortName.toString()
+                                cityCountryA = CityCountry(
+                                    city,
+                                    country,
+                                    countryInitials
+                                )
+                            }
+
+                            override fun onError(status: Status) {
+                                Timber.d("An error occurred: $status")
+                            }
+                        })
+                    }
+                    "countryB" -> {
+                        setHint("Ville de destination")
+                        setOnPlaceSelectedListener(object : PlaceSelectionListener {
+                            override fun onPlaceSelected(place: Place) {
+                                // TODO: Get info about the selected place.
+                                val city =
+                                    place.addressComponents?.asList()?.first()?.name.toString()
+                                val country =
+                                    place.addressComponents?.asList()?.get(3)?.name.toString()
+                                val countryInitials =
+                                    place.addressComponents?.asList()?.get(3)?.shortName.toString()
+                                cityCountryB = CityCountry(
+                                    city,
+                                    country,
+                                    countryInitials
+                                )
+                            }
+
+                            override fun onError(status: Status) {
+                                Timber.d("An error occurred: $status")
+                            }
+                        })
+                    }
                 }
+
             }
+        }
+    }
+
+    private val datePickerListener =
+        OnDateSetListener { view, year, month, dayOfMonth ->
+            val c: Calendar = Calendar.getInstance()
+            c.set(Calendar.YEAR, year)
+            c.set(Calendar.MONTH, month)
+            c.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+            //TODO change that
+            val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE)
+            val dateString: String = sdf.format(c.time)
+            binding.dateTV.text = dateString
+            date = c.time
+            Timber.d(date.toString())
+        }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

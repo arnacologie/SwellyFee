@@ -2,25 +2,28 @@ package com.simonmatthias.swellyfee.view.activity
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import com.google.android.libraries.places.api.Places
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.simonmatthias.swellyfee.R
-import com.simonmatthias.swellyfee.databinding.ActivitySearchBinding
+import com.simonmatthias.swellyfee.databinding.ActivityMainBinding
 import com.simonmatthias.swellyfee.view.fragment.*
 import org.jetbrains.anko.*
+import timber.log.Timber
 import java.util.*
 
 
-class HomeActivity : AppCompatActivity(){
+class MainActivity : AppCompatActivity(){
     //TODO create newinstance of fragments only when null
-    private lateinit var binding: ActivitySearchBinding
+    private lateinit var binding: ActivityMainBinding
 
     private val mOnNavigationItemSelectedListener = BottomNavigationView.OnNavigationItemSelectedListener { item ->
         when (item.itemId) {
             R.id.search -> {
                 val searchFragment = SearchFragment.newInstance()
-                openFragment(searchFragment)
+                    openFragment(searchFragment)
+
                 return@OnNavigationItemSelectedListener true
             }
             R.id.favorites -> {
@@ -56,14 +59,17 @@ class HomeActivity : AppCompatActivity(){
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivitySearchBinding.inflate(layoutInflater)
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         supportActionBar?.hide()
         binding.bottomNavigation.selectedItemId = R.id.search
+        openFragment(SearchFragment.newInstance())
         binding.bottomNavigation.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener)
+        binding.bottomNavigation.setOnNavigationItemReselectedListener{}
+
+
         val apiKey = "AIzaSyDI58V9aZcE7geW7G3mniEHlXNV82MQpTA"
         Places.initialize(applicationContext, apiKey, Locale.FRENCH)
-        openFragment(SearchFragment.newInstance())
     /* if (intent.extras != null) {
             val swellyUser = intent.extras!!.getSerializable("userWrapper") as SwellyUser?
             "Bonjour,\n${swellyUser?.name ?: "Nom manquant"}".also {

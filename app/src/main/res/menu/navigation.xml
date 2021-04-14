@@ -1,4 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <item
+        android:id="@+id/search"
+        android:icon="@drawable/ic_baseline_search_48"
+        android:title="Rechercher"/>
+
+    <item
+        android:id="@+id/favorites"
+        android:icon="@drawable/ic_baseline_favorite_border_48"
+        android:title="Favoris"/>
+
+    <item
+        android:id="@+id/publish"
+        android:icon="@drawable/ic_baseline_add_48"
+        android:title="Publier"/>
+
+    <item
+        android:id="@+id/messages"
+        android:icon="@drawable/ic_baseline_message_48"
+        android:title="Messages"/>
+
+    <item
+        android:id="@+id/profile"
+        android:icon="@drawable/ic_baseline_person_outline_48"
+        android:title="Compte"/>
+
+
+
 </menu>

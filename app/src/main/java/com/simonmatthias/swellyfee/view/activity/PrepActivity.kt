@@ -2,15 +2,16 @@ package com.simonmatthias.swellyfee.view.activity
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatDelegate
 import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.data.FirebaseInteractorImpl
 import com.simonmatthias.swellyfee.domain.AuthState
 import com.simonmatthias.swellyfee.presenter.MainPresenter
-import com.simonmatthias.swellyfee.view.MainView
+import com.simonmatthias.swellyfee.view.PrepView
 import io.reactivex.rxjava3.core.Observable
 import org.jetbrains.anko.*
 
-class PrepActivity : AppCompatActivity(), MainView {
+class PrepActivity : AppCompatActivity(), PrepView {
 
     override fun isUserConnectedIntent(): Observable<Unit> = Observable.just(Unit)
 
@@ -18,16 +19,17 @@ class PrepActivity : AppCompatActivity(), MainView {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_prep)
         supportActionBar?.hide()
         presenter = MainPresenter(FirebaseInteractorImpl())
         presenter.bind(this)
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
     }
 
     override fun render(authState: AuthState) {
         when (authState) {
             is AuthState.DataState -> startActivity(
-                intentFor<HomeActivity>().newTask().clearTask()
+                intentFor<MainActivity>().newTask().clearTask()
             )
             is AuthState.ErrorState -> startActivity(intentFor<LoginActivity>().newTask().clearTask())
         }

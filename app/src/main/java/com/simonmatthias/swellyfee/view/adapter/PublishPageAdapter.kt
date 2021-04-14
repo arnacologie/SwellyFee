@@ -4,6 +4,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.simonmatthias.swellyfee.view.fragment.DeliveryTabFragment
+import com.simonmatthias.swellyfee.view.fragment.PublishDeliveryTabFragment
 import com.simonmatthias.swellyfee.view.fragment.ShipmentTabFragment
 
 class PublishPageAdapter(fragment: Fragment) :
@@ -15,9 +16,9 @@ class PublishPageAdapter(fragment: Fragment) :
 
     override fun createFragment(position: Int): Fragment {
         return when (position) {
-            0 -> DeliveryTabFragment.newInstance()
-            1 -> ShipmentTabFragment.newInstance()
-            else -> DeliveryTabFragment.newInstance()
+            0 -> PublishDeliveryTabFragment.newInstance()
+            1 -> PublishShipmentTabFragment.newInstance()
+            else -> PublishDeliveryTabFragment.newInstance()
         }
     }
 

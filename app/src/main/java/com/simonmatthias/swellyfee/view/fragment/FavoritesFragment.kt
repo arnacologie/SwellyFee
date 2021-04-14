@@ -1,4 +1,4 @@
-package com.simonmatthias.swellyfee.view.activity
+package com.simonmatthias.swellyfee.view.fragment
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment

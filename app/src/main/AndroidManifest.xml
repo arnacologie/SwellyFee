@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.simonmatthias.swellyfee">
 
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:name=".SwellyFee"
         android:allowBackup="true"
@@ -10,10 +12,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SwellyFee">
-        <activity android:name=".view.activity.SearchActivity"/>
+        <activity android:name=".view.activity.MainActivity"/>
         <activity android:name=".view.activity.RegisterActivity" />
         <activity android:name=".view.activity.LoginActivity" />
-        <activity android:name=".view.activity.MainActivity">
+        <activity android:name=".view.activity.PrepActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

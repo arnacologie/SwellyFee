@@ -9,4 +9,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="orange">#FFFF9A00</color>
     <color name="m_white_transparent">#8FFF</color>
+    <color name="grey_places">#4000</color>
 </resources>

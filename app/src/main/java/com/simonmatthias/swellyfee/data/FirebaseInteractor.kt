@@ -7,9 +7,9 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.firestore.ktx.toObject
 import com.google.firebase.ktx.Firebase
-import com.simonmatthias.swellyfee.data.model.MinimalUserInfo
-import com.simonmatthias.swellyfee.data.model.SwellyUser
+import com.simonmatthias.swellyfee.data.model.*
 import com.simonmatthias.swellyfee.domain.AuthState
+import com.simonmatthias.swellyfee.domain.SwellyState
 import io.reactivex.rxjava3.core.Observable
 import timber.log.Timber
 
@@ -18,6 +18,9 @@ interface FirebaseInteractorInterface {
     fun createUser(swellyUser: SwellyUser): Observable<AuthState>
     fun updateProfile(authState: AuthState): Observable<AuthState>
     fun setupNewUser(authState: AuthState): Observable<AuthState>
+    fun addDelivery(deliveryAd: DeliveryAd): Observable<SwellyState>
+    fun addShipment(shipmentAd: ShipmentAd): Observable<SwellyState>
+    //fun getDataListByCity(cityCountry: CityCountry): Observable<SwellyState>
     fun logOut(): Observable<AuthState>
     fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<AuthState>
 }
@@ -26,7 +29,6 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
 
     private val auth: FirebaseAuth = Firebase.auth
     private val db: FirebaseFirestore = Firebase.firestore
-
 
     override fun isUserConnected(): Observable<AuthState> {
         val user = auth.currentUser
@@ -59,7 +61,6 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
                         emitter.onNext(AuthState.ErrorState("Erreur lors de la création du compte"))
                     }
                 }
-
         }
     }
 
@@ -93,6 +94,45 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
         } else Observable.just(authState)
     }
 
+    override fun addDelivery(deliveryAd: DeliveryAd): Observable<SwellyState> {
+        return Observable.create { emitter ->
+            val newDocRef = db.collection("deliveries").document()
+            newDocRef.set(
+                deliveryAd.copy(
+                    id = newDocRef.id,
+                    authorId = auth.currentUser?.uid,
+                    authorName = auth.currentUser?.displayName
+                )
+            ).addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    emitter.onNext(SwellyState.FinishState)
+                } else {
+                    emitter.onNext(SwellyState.ErrorState("Erreur addDelivery"))
+                }
+            }
+        }
+    }
+
+    override fun addShipment(shipmentAd: ShipmentAd): Observable<SwellyState> {
+        return Observable.create { emitter ->
+            val newDocRef = db.collection("shipments").document()
+            newDocRef.set(
+                shipmentAd.copy(
+                    id = newDocRef.id,
+                    authorId = auth.currentUser?.uid,
+                    authorName = auth.currentUser?.displayName
+                )
+            ).addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    emitter.onNext(SwellyState.FinishState)
+                } else {
+                    emitter.onNext(SwellyState.ErrorState("Erreur addDelivery"))
+                }
+            }
+        }
+    }
+
+
     override fun logOut(): Observable<AuthState> {
         return Observable.create<AuthState> { emitter ->
             auth.signOut().also {
@@ -101,6 +141,7 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
         }
     }
 
+    //TODO change addOnSuccessListener to addCompleteListener
     override fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<AuthState> {
         return Observable.create { emitter ->
             auth.signInWithEmailAndPassword(minimalUserInfo.userEmail, minimalUserInfo.userPassword)
@@ -115,7 +156,6 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
                                     emitter.onNext(AuthState.DataState(swellyUser))
                                 } else emitter.onNext(AuthState.ErrorState("Erreur loginUser"))
                             }
-
                     } else {
                         Timber.d("signInWithEmail:failure")
                         emitter.onNext(AuthState.ErrorState("Erreur loginUser"))

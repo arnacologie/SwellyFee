@@ -30,4 +30,11 @@ class SearchPresenter(private val firebaseInteractor: FirebaseInteractorImpl) {
         .observeOn(Schedulers.io())
         .flatMap<AuthState> { firebaseInteractor.logOut() }
         .subscribe{view.render(it)}
+
+    private fun observerGetDataListByCityIntent() = view.getDataListByCityIntent()
+        .doOnNext { Timber.d("Intent: log out the user") }
+        .subscribeOn(AndroidSchedulers.mainThread())
+        .observeOn(Schedulers.io())
+        .flatMap<AuthState> { firebaseInteractor.logOut() }
+        .subscribe{view.render(it)}
 }

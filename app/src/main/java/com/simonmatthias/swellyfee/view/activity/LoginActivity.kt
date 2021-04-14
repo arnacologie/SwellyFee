@@ -17,7 +17,6 @@ import com.simonmatthias.swellyfee.view.LoginView
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import org.jetbrains.anko.*
-import org.jetbrains.anko.appcompat.v7.toolbar
 
 class LoginActivity : AppCompatActivity(), LoginView {
 
@@ -64,7 +63,7 @@ class LoginActivity : AppCompatActivity(), LoginView {
     override fun render(authState: AuthState) {
         when (authState) {
             is AuthState.DataState -> startActivity(
-                intentFor<SearchActivity>("userWrapper" to authState.swellyUser).newTask().clearTask()
+                intentFor<MainActivity>("userWrapper" to authState.swellyUser).newTask().clearTask()
             )
             is AuthState.ErrorState -> showMessage("Identifiants incorrects")
         }

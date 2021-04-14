@@ -127,7 +127,7 @@ class RegisterActivity : AppCompatActivity(), RegisterView {
     override fun render(authState: AuthState) {
         when (authState) {
             is AuthState.DataState -> startActivity(
-                intentFor<SearchActivity>("userWrapper" to authState.swellyUser).newTask().clearTask()
+                intentFor<MainActivity>("userWrapper" to authState.swellyUser).newTask().clearTask()
             )
             is AuthState.ErrorState -> showMessage("L'authentication a échoué.")
         }
