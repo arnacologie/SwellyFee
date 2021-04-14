@@ -1,231 +1,230 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:fillViewport="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".view.fragment.PublishDeliveryTabFragment">
+    android:layout_height="match_parent">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/rowdies"
+        android:text="Publier une demande"
+        android:textColor="@color/black"
+        android:textSize="28sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/rowdies"
+        android:text="Dimensions du colis (en cm)"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.105"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/weightET" />
 
-        <TextView
-            android:id="@+id/textView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:fontFamily="@font/rowdies"
-            android:text="Publier une demande"
-            android:textColor="@color/black"
-            android:textSize="28sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/rowdies"
+        android:text="Dimensions du colis (en cm)"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.105"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/lengthET" />
 
-        <TextView
-            android:id="@+id/textView2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/rowdies"
-            android:text="Dimensions du colis (en cm)"
-            android:textColor="@color/black"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.105"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/weightET" />
-
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/rowdies"
-            android:text="Dimensions du colis (en cm)"
-            android:textColor="@color/black"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.105"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/lengthET" />
-
-        <EditText
-            android:id="@+id/titleET"
-            android:layout_width="370dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Titre"
-            android:inputType="textPersonName"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/grey_places"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5
+    <EditText
+        android:id="@+id/titleET"
+        android:layout_width="370dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Titre"
+        android:inputType="textPersonName"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_places"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5
 "
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
 
-        <FrameLayout
-            android:id="@+id/countryA"
-            android:layout_width="370dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Ville de provenance"
-            android:inputType="textPersonName"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/black"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.508"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/titleET" >
-            
-        </FrameLayout>
+    <FrameLayout
+        android:id="@+id/countryA"
+        android:layout_width="370dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Ville de provenance"
+        android:inputType="textPersonName"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.508"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/titleET">
 
-        <FrameLayout
-            android:id="@+id/countryB"
-            android:layout_width="370dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Ville de destination"
-            android:inputType="textPersonName"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/black"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.508"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/countryA">
-            
-        </FrameLayout>
+    </FrameLayout>
 
-        <EditText
-            android:id="@+id/widthET"
-            android:layout_width="100dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Largeur"
-            android:inputType="numberDecimal"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/grey_places"
-            app:layout_constraintEnd_toStartOf="@+id/heightET"
-            app:layout_constraintStart_toEndOf="@+id/lengthET"
-            app:layout_constraintTop_toBottomOf="@+id/textView2" />
+    <FrameLayout
+        android:id="@+id/countryB"
+        android:layout_width="370dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Ville de destination"
+        android:inputType="textPersonName"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.508"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/countryA">
 
-        <EditText
-            android:id="@+id/lengthET"
-            android:layout_width="100dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="21dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Longueur"
-            android:inputType="numberDecimal"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/grey_places"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView2" />
+    </FrameLayout>
 
-        <EditText
-            android:id="@+id/heightET"
-            android:layout_width="100dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="21dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Hauteur"
-            android:inputType="numberDecimal"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/grey_places"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView2" />
+    <EditText
+        android:id="@+id/widthET"
+        android:layout_width="100dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Largeur"
+        android:inputType="numberDecimal"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_places"
+        app:layout_constraintEnd_toStartOf="@+id/heightET"
+        app:layout_constraintStart_toEndOf="@+id/lengthET"
+        app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
-        <EditText
-            android:id="@+id/weightET"
-            android:layout_width="170dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="21dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Poids"
-            android:inputType="numberSigned"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/grey_places"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/countryB" />
+    <EditText
+        android:id="@+id/lengthET"
+        android:layout_width="100dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Longueur"
+        android:inputType="numberDecimal"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_places"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
-        <EditText
-            android:id="@+id/deliveryPrice"
-            android:layout_width="170dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="21dp"
-            android:background="@drawable/rounded_cornes_publish"
-            android:drawablePadding="7dp"
-            android:fontFamily="@font/roboto"
-            android:hint="Votre prix"
-            android:inputType="numberDecimal"
-            android:paddingLeft="10dp"
-            android:textColor="@color/black"
-            android:textColorHint="@color/grey_places"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/countryB" />
+    <EditText
+        android:id="@+id/heightET"
+        android:layout_width="100dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="21dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Hauteur"
+        android:inputType="numberDecimal"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_places"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView2" />
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView"
-            android:layout_width="90dp"
-            android:layout_height="90dp"
-            android:layout_marginStart="21dp"
-            android:elevation="10dp"
-            android:layout_marginTop="20dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView4">
-            <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_baseline_add_a_photo_48"
-                />
+    <EditText
+        android:id="@+id/weightET"
+        android:layout_width="170dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Poids"
+        android:inputType="numberSigned"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_places"
+        app:layout_constraintEnd_toStartOf="@+id/deliveryPrice"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/countryB" />
 
-        </androidx.cardview.widget.CardView>
+    <EditText
+        android:id="@+id/deliveryPrice"
+        android:layout_width="170dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/rounded_cornes_publish"
+        android:drawablePadding="7dp"
+        android:fontFamily="@font/roboto"
+        android:hint="Votre prix"
+        android:inputType="numberDecimal"
+        android:paddingLeft="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/grey_places"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/weightET"
+        app:layout_constraintTop_toBottomOf="@+id/countryB" />
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/floatingActionButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
-            android:layout_marginEnd="20dp"
-            android:clickable="true"
-            android:src="@drawable/ic_baseline_check_48"
-            app:backgroundTint="#2ecc71"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView4"
-            app:tint="@android:color/white" />
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardView"
+        android:layout_width="90dp"
+        android:layout_height="90dp"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="20dp"
+        android:elevation="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView4">
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_baseline_add_a_photo_48" />
+
+    </androidx.cardview.widget.CardView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/floatingActionButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="20dp"
+        android:clickable="true"
+        android:src="@drawable/ic_baseline_check_48"
+        app:backgroundTint="#2ecc71"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView4"
+        app:tint="@android:color/white" />
 
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

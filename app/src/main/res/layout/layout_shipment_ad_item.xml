@@ -5,7 +5,7 @@
     android:layout_height="140dp"
 
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:cardElevation="10dp"
+    app:cardElevation="5dp"
     app:cardCornerRadius="2dp">
 
     <LinearLayout
