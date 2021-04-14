@@ -1,11 +1,15 @@
 package com.simonmatthias.swellyfee.data
 
+import com.google.android.gms.tasks.Task
+import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.auth.ktx.userProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.QuerySnapshot
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.firestore.ktx.toObject
+import com.google.firebase.firestore.ktx.toObjects
 import com.google.firebase.ktx.Firebase
 import com.simonmatthias.swellyfee.data.model.*
 import com.simonmatthias.swellyfee.domain.SwellyState
@@ -19,7 +23,7 @@ interface FirebaseInteractorInterface {
     fun setupNewUser(swellyUser: SwellyState): Observable<SwellyState>
     fun addDelivery(deliveryAd: DeliveryAd): Observable<SwellyState>
     fun addShipment(shipmentAd: ShipmentAd): Observable<SwellyState>
-    //fun getDataListByCity(cityCountry: CityCountry): Observable<SwellyState>
+    fun getDataListByCity(cityCountry: CityCountry): Observable<SwellyState>
     fun logOut(): Observable<SwellyState>
     fun loginUser(minimalUserInfo: MinimalUserInfo): Observable<SwellyState>
 }
@@ -63,7 +67,7 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
         }
     }
 
-    override fun updateProfile(swellyState:  SwellyState): Observable<SwellyState> {
+    override fun updateProfile(swellyState: SwellyState): Observable<SwellyState> {
         return if (swellyState is SwellyState.SwellyUserState) {
             Observable.create<SwellyState> { emitter ->
                 val profileUpdates = userProfileChangeRequest {
@@ -73,7 +77,13 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
                     .addOnCompleteListener { task ->
                         if (task.isSuccessful) {
                             Timber.d("User profile updated.")
-                            emitter.onNext(SwellyState.SwellyUserState(swellyState.swellyUser.copy(password = null)))
+                            emitter.onNext(
+                                SwellyState.SwellyUserState(
+                                    swellyState.swellyUser.copy(
+                                        password = null
+                                    )
+                                )
+                            )
                         } else {
                             emitter.onNext(SwellyState.ErrorState("Erreur lors de la création du compte"))
                         }
@@ -127,6 +137,37 @@ class FirebaseInteractorImpl : FirebaseInteractorInterface {
                 } else {
                     emitter.onNext(SwellyState.ErrorState("Erreur addDelivery"))
                 }
+            }
+        }
+    }
+
+    override fun getDataListByCity(cityCountry: CityCountry): Observable<SwellyState> {
+        val deliveriesTask = db.collection("deliveries")
+            .whereArrayContains("destination", cityCountry).get()
+        val shipmentsTask = db.collection("shipments")
+            .whereArrayContains("destination", cityCountry).get()
+
+        return Observable.create { emitter ->
+            Tasks.whenAllSuccess<Task<QuerySnapshot>>(deliveriesTask, shipmentsTask).addOnCompleteListener { tasks ->
+                if (tasks.isSuccessful) {
+                    emitter.onNext(
+                        SwellyState.DataListState(
+                            deliveriesTask.result.toObjects<DeliveryAd>(),
+                            shipmentsTask.result.toObjects<ShipmentAd>()
+                        )
+                    )
+                    Timber.d("OK ${SwellyState.DataListState(
+                        deliveriesTask.result.toObjects<DeliveryAd>(),
+                        shipmentsTask.result.toObjects<ShipmentAd>()
+                    )}" )
+                } else {
+                    emitter.onNext(
+                        SwellyState.ErrorState(
+                            "Erreur getDataListByCity"
+                        )
+                    )
+                }
+
             }
         }
     }

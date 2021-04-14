@@ -15,6 +15,7 @@ class SearchPresenter(private val firebaseInteractor: FirebaseInteractorImpl) {
     fun bind(view: SearchView) {
         this.view = view
         compositeDisposable.add(observerRegisterUser())
+        compositeDisposable.add(observerGetDataListByCityIntent())
     }
 
     fun unbind() {
@@ -31,9 +32,9 @@ class SearchPresenter(private val firebaseInteractor: FirebaseInteractorImpl) {
         .subscribe{view.render(it)}
 
     private fun observerGetDataListByCityIntent() = view.getDataListByCityIntent()
-        .doOnNext { Timber.d("Intent: log out the user") }
+        .doOnNext { Timber.d("Intent: get data list by cityCountry") }
         .subscribeOn(AndroidSchedulers.mainThread())
         .observeOn(Schedulers.io())
-        .flatMap<SwellyState> { firebaseInteractor.logOut() }
+        .flatMap<SwellyState> { firebaseInteractor.getDataListByCity(it) }
         .subscribe{view.render(it)}
 }
