@@ -64,7 +64,7 @@
         app:layout_constraintTop_toTopOf="@+id/searchAutoCompleteCardView"
         app:srcCompat="@drawable/ic_baseline_filter_list_24" />
 
-    <TextView
+    <!--<TextView
         android:id="@+id/welcomeTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -73,7 +73,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.75"
         app:layout_constraintStart_toEndOf="@+id/textView"
-        app:layout_constraintTop_toBottomOf="@+id/logOutBtn" />
+        app:layout_constraintTop_toBottomOf="@+id/logOutBtn" />-->
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"
