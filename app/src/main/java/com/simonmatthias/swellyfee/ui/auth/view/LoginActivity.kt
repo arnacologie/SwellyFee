@@ -4,16 +4,18 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.databinding.ActivityAuthBinding
+import com.simonmatthias.swellyfee.databinding.ActivityLoginBinding
 import timber.log.Timber
 
-class AuthActivity : AppCompatActivity() {
+class LoginActivity : AppCompatActivity() {
 
-    private  lateinit var binding: ActivityAuthBinding
+    private  lateinit var binding: ActivityLoginBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_SwellyFee)
         super.onCreate(savedInstanceState)
-        binding = ActivityAuthBinding.inflate(layoutInflater)
+        binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        Timber.d("Test")
+        supportActionBar?.hide()
     }
 }

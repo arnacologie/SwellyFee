@@ -1,13 +1,12 @@
 package com.simonmatthias.swellyfee.ui.main.view
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.databinding.ActivityMainBinding
-import com.simonmatthias.swellyfee.ui.auth.view.AuthActivity
+import com.simonmatthias.swellyfee.ui.auth.view.LoginActivity
 import com.simonmatthias.swellyfee.ui.main.viewmodel.AuthUiState
 import com.simonmatthias.swellyfee.ui.main.viewmodel.AuthViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -32,7 +31,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnAuth.setOnClickListener {
-            startActivity(intentFor<AuthActivity>().newTask().clearTask().clearTop())
+            startActivity(intentFor<LoginActivity>().newTask().clearTask().clearTop())
         }
 
         lifecycleScope.launchWhenStarted {
@@ -40,7 +39,7 @@ class MainActivity : AppCompatActivity() {
                 when(event){
                     is AuthUiState.Connected -> Unit
                     else -> {
-                        startActivity(intentFor<AuthActivity>().newTask().clearTask())
+                        startActivity(intentFor<LoginActivity>().newTask().clearTask())
                         finish()
                     }
                 }
