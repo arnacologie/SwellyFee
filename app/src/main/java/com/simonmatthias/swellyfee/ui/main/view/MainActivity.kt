@@ -13,6 +13,7 @@ import com.simonmatthias.swellyfee.ui.main.viewmodel.AuthViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collect
 import org.jetbrains.anko.clearTask
+import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
 import org.jetbrains.anko.newTask
 
@@ -31,7 +32,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnAuth.setOnClickListener {
-            startActivity(intentFor<AuthActivity>().newTask().clearTask())
+            startActivity(intentFor<AuthActivity>().newTask().clearTask().clearTop())
         }
 
         lifecycleScope.launchWhenStarted {
@@ -39,12 +40,8 @@ class MainActivity : AppCompatActivity() {
                 when(event){
                     is AuthUiState.Connected -> Unit
                     else -> {
-                        val intent = Intent(this@MainActivity, AuthActivity::class.java)
-                        intent.flags =
-                            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                        startActivity(intent)
+                        startActivity(intentFor<AuthActivity>().newTask().clearTask())
                         finish()
-
                     }
                 }
             }
