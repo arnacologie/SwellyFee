@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:focusable="true"
     android:focusableInTouchMode="true"
-    tools:context=".view.activity.RegisterActivity">
+    tools:context=".ui.auth.view.RegisterActivity">
 
     <ImageView
         android:id="@+id/imageView"
@@ -73,26 +73,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/userNameET" />
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/autoCompleteCardView"
-        android:layout_width="360dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        app:cardBackgroundColor="#AFFF"
-        app:cardCornerRadius="10dp"
-        app:cardPreventCornerOverlap="true"
-        app:cardUseCompatPadding="true"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/userEmailET">
-
-        <fragment
-            android:id="@+id/autocomplete_fragment"
-            android:name="com.google.android.libraries.places.widget.AutocompleteSupportFragment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:layout_editor_absoluteY="309dp" />
-    </androidx.cardview.widget.CardView>
+   <AutoCompleteTextView
+       android:id="@+id/autoComplete"
+       android:layout_width="350dp"
+       android:layout_height="60dp"
+       android:layout_marginTop="20dp"
+       android:hint="Rechercher ma ville"
+       android:fontFamily="@font/roboto"
+       android:paddingLeft="10dp"
+       android:textColor="@color/white"
+       android:drawableStart="@drawable/ic_baseline_location_on_32"
+       android:drawablePadding="7dp"
+       android:textColorHint="@color/white"
+       android:background="@drawable/rounded_cornes"
+       app:layout_constraintTop_toBottomOf="@id/userEmailET"
+       app:layout_constraintEnd_toEndOf="parent"
+       app:layout_constraintHorizontal_bias="0.5"
+       app:layout_constraintStart_toStartOf="parent" />
 
     <EditText
         android:id="@+id/passwordET"
@@ -111,7 +108,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.491"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/autoCompleteCardView" />
+        app:layout_constraintTop_toBottomOf="@+id/autoComplete" />
 
     <EditText
         android:id="@+id/passwordConfirmationET"

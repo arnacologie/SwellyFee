@@ -7,6 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.databinding.ActivityMainBinding
 import com.simonmatthias.swellyfee.ui.auth.view.LoginActivity
+import com.simonmatthias.swellyfee.ui.base.BaseActivity
 import com.simonmatthias.swellyfee.ui.main.viewmodel.AuthUiState
 import com.simonmatthias.swellyfee.ui.main.viewmodel.AuthViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -18,17 +19,14 @@ import org.jetbrains.anko.newTask
 
 
 @AndroidEntryPoint
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity<ActivityMainBinding>() {
 
-    private lateinit var binding: ActivityMainBinding
-
+    override fun getViewBinding() = ActivityMainBinding.inflate(layoutInflater)
     private val authViewModel : AuthViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
         setTheme(R.style.Theme_SwellyFee)
-        setContentView(binding.root)
 
         binding.btnAuth.setOnClickListener {
             startActivity(intentFor<LoginActivity>().newTask().clearTask().clearTop())
@@ -46,6 +44,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+
 
     /*override fun render(swellyState: SwellyState) {
         when (swellyState) {

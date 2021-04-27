@@ -5,4 +5,11 @@
     </string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string-array name="countries">
+        <item>Paris, France</item>
+        <item>Daloa, Côte d\'Ivoire</item>
+        <item>London, Angleterre</item>
+        <item>Berlin, Allemagne</item>
+        <item>Séoul, Corée du Sud</item>
+    </string-array>
 </resources>

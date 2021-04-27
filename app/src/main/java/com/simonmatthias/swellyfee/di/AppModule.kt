@@ -1,14 +1,14 @@
 package com.simonmatthias.swellyfee.di
 
 
-import com.simonmatthias.swellyfee.data.repository.AuthRepository
-import com.simonmatthias.swellyfee.data.repository.DefaultAuthRepository
-import com.simonmatthias.swellyfee.data.repository.DefaultUserRepository
-import com.simonmatthias.swellyfee.data.repository.UserRepository
+import android.content.Context
+import com.simonmatthias.swellyfee.SwellyFee
+import com.simonmatthias.swellyfee.data.repository.*
 import com.simonmatthias.swellyfee.utils.DispatcherProvider
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -25,6 +25,14 @@ object AppModule {
     @Singleton
     @Provides
     fun provideUserRepository(): UserRepository = DefaultUserRepository()
+
+    @Singleton
+    @Provides
+    fun providePlacesRepository(
+        @ApplicationContext applicationContext: Context
+    ): PlacesRepository = DefaultPlacesRepository(
+        applicationContext
+    )
 
     @Singleton
     @Provides

@@ -32,10 +32,18 @@
 
 package com.simonmatthias.swellyfee
 
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
+import android.widget.EditText
+import android.widget.SearchView
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 
-inline fun View.snack(message: String, length: Int = Snackbar.LENGTH_LONG) {
+fun View.snack(message: String, length: Int = Snackbar.LENGTH_LONG) {
   val snack = Snackbar.make(this, message, length)
   snack.show()
 }
@@ -49,4 +57,20 @@ inline fun View.snack(message: String, length: Int = Snackbar.LENGTH_INDEFINITE,
 fun Snackbar.action(action: String, color: Int? = null, listener: (View) -> Unit) {
   setAction(action, listener)
   color?.let { setActionTextColor(color) }
+}
+
+@ExperimentalCoroutinesApi
+fun EditText.afterTextChangedFlow(): Flow<Editable?>
+        = callbackFlow {
+  val watcher = object : TextWatcher {
+    override fun afterTextChanged(s: Editable?) {
+      offer(s)
+    }
+    override fun beforeTextChanged(s: CharSequence?,
+                                   start: Int, count: Int, after: Int) {}
+    override fun onTextChanged(s: CharSequence?,
+                               start: Int, before: Int, count: Int) {}
+  }
+  addTextChangedListener(watcher)
+  awaitClose { removeTextChangedListener(watcher) }
 }
