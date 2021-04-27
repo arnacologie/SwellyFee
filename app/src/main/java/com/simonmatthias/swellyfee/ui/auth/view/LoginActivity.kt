@@ -1,6 +1,8 @@
 package com.simonmatthias.swellyfee.ui.auth.view
 
+import android.annotation.SuppressLint
 import android.os.Bundle
+import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.libraries.places.api.Places
@@ -24,15 +26,25 @@ class LoginActivity : BaseActivity<ActivityLoginBinding>() {
         super.onCreate(savedInstanceState)
         supportActionBar?.hide()
 
-        binding.createNewAccountTV.setOnClickListener {
+        binding.btnRegister.setOnClickListener {
             startActivity<RegisterActivity>()
             overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
         }
 
+        setupUnfocusBehavior()
 
+    }
 
-
-
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setupUnfocusBehavior(){
+        binding.loginLayout.setOnTouchListener { _, _ ->
+            if (currentFocus != null) {
+                val imm: InputMethodManager =
+                    getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+                imm.hideSoftInputFromWindow(currentFocus!!.windowToken, 0)
+                true
+            } else false
+        }
     }
 
 }

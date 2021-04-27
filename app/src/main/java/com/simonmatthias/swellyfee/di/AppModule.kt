@@ -2,13 +2,17 @@ package com.simonmatthias.swellyfee.di
 
 
 import android.content.Context
+import androidx.annotation.LayoutRes
+import androidx.annotation.StringRes
 import com.simonmatthias.swellyfee.SwellyFee
 import com.simonmatthias.swellyfee.data.repository.*
+import com.simonmatthias.swellyfee.ui.auth.adapter.PlaceAutoSuggestAdapter
 import com.simonmatthias.swellyfee.utils.DispatcherProvider
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.android.scopes.ActivityScoped
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +37,13 @@ object AppModule {
     ): PlacesRepository = DefaultPlacesRepository(
         applicationContext
     )
+
+    @Singleton
+    @Provides
+    fun providePlace(
+        @ApplicationContext applicationContext: Context,
+        placesRepository: PlacesRepository
+    ): PlaceAutoSuggestAdapter = PlaceAutoSuggestAdapter(applicationContext, android.R.layout.simple_list_item_1, placesRepository)
 
     @Singleton
     @Provides

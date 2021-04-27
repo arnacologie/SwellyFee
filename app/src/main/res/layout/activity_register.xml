@@ -2,12 +2,32 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/registrationLayout"
+    android:id="@+id/registerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:focusable="true"
-    android:focusableInTouchMode="true"
     tools:context=".ui.auth.view.RegisterActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/left_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/left_guideline2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/left_guideline3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.95" />
 
     <ImageView
         android:id="@+id/imageView"
@@ -16,10 +36,8 @@
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
         app:srcCompat="@drawable/registration_bg" />
 
     <ImageButton
@@ -35,147 +53,176 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <EditText
-        android:id="@+id/userNameET"
-        android:layout_width="350dp"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilUsername"
+        android:layout_width="0dp"
         android:layout_height="60dp"
-        android:layout_marginTop="32dp"
         android:background="@drawable/rounded_cornes"
-        android:drawableStart="@drawable/ic_baseline_person_outline_32"
-        android:drawablePadding="7dp"
-        android:fontFamily="@font/roboto"
         android:hint="Nom d'utilisateur"
-        android:inputType="textPersonName"
-        android:paddingLeft="10dp"
-        android:textColor="@color/white"
         android:textColorHint="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton" />
+        app:layout_constraintBottom_toTopOf="@+id/tilEmail"
+        app:layout_constraintEnd_toStartOf="@+id/left_guideline2"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/left_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/imageButton"
+        app:layout_constraintVertical_chainStyle="spread"
+        app:startIconDrawable="@drawable/ic_baseline_person_outline_32"
+        app:startIconTint="@color/white">
 
-    <EditText
-        android:id="@+id/userEmailET"
-        android:layout_width="350dp"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/roboto"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilEmail"
+        android:layout_width="0dp"
         android:layout_height="60dp"
-        android:layout_marginTop="20dp"
         android:background="@drawable/rounded_cornes"
-        android:drawableStart="@drawable/ic_baseline_mail_outline_32"
-        android:drawablePadding="7dp"
-        android:fontFamily="@font/roboto"
         android:hint="Email"
-        android:inputType="textEmailAddress"
-        android:paddingLeft="10dp"
-        android:textColor="@color/white"
         android:textColorHint="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/userNameET" />
+        app:layout_constraintBottom_toTopOf="@+id/tilLocation"
+        app:layout_constraintEnd_toStartOf="@+id/left_guideline2"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/left_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/tilUsername"
+        app:startIconDrawable="@drawable/ic_baseline_mail_outline_32"
+        app:startIconTint="@color/white">
 
-   <AutoCompleteTextView
-       android:id="@+id/autoComplete"
-       android:layout_width="350dp"
-       android:layout_height="60dp"
-       android:layout_marginTop="20dp"
-       android:hint="Rechercher ma ville"
-       android:fontFamily="@font/roboto"
-       android:paddingLeft="10dp"
-       android:textColor="@color/white"
-       android:drawableStart="@drawable/ic_baseline_location_on_32"
-       android:drawablePadding="7dp"
-       android:textColorHint="@color/white"
-       android:background="@drawable/rounded_cornes"
-       app:layout_constraintTop_toBottomOf="@id/userEmailET"
-       app:layout_constraintEnd_toEndOf="parent"
-       app:layout_constraintHorizontal_bias="0.5"
-       app:layout_constraintStart_toStartOf="parent" />
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/roboto"
+            android:inputType="textEmailAddress"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white" />
 
-    <EditText
-        android:id="@+id/passwordET"
-        android:layout_width="350dp"
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilLocation"
+        android:layout_width="0dp"
         android:layout_height="60dp"
-        android:layout_marginTop="20dp"
         android:background="@drawable/rounded_cornes"
-        android:drawableStart="@drawable/ic_baseline_lock_32"
-        android:drawablePadding="7dp"
-        android:fontFamily="@font/roboto"
+        android:textColorHint="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/tilPassword"
+        app:layout_constraintEnd_toStartOf="@+id/left_guideline2"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/left_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/tilEmail"
+        app:startIconDrawable="@drawable/ic_baseline_location_on_32"
+        app:startIconTint="@color/white">
+
+        <AutoCompleteTextView
+            android:id="@+id/autoComplete"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/roboto"
+            android:hint="Rechercher ma ville"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPassword"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:background="@drawable/rounded_cornes"
         android:hint="Mot de passe"
-        android:inputType="textPassword"
-        android:paddingLeft="10dp"
-        android:textColor="@color/white"
         android:textColorHint="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/autoComplete" />
+        app:layout_constraintBottom_toTopOf="@+id/tilPasswordConfirm"
+        app:layout_constraintEnd_toStartOf="@+id/left_guideline2"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/left_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/tilLocation"
+        app:startIconDrawable="@drawable/ic_baseline_lock_32"
+        app:startIconTint="@color/white">
 
-    <EditText
-        android:id="@+id/passwordConfirmationET"
-        android:layout_width="350dp"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/roboto"
+            android:inputType="textPassword"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPasswordConfirm"
+        android:layout_width="0dp"
         android:layout_height="60dp"
-        android:layout_marginTop="20dp"
         android:background="@drawable/rounded_cornes"
-        android:drawableStart="@drawable/ic_baseline_lock_32"
-        android:drawablePadding="7dp"
-        android:fontFamily="@font/roboto"
-        android:hint="Confirmation du mot de passe"
-        android:inputType="textPassword"
-        android:paddingLeft="10dp"
-        android:textColor="@color/white"
+        android:hint="Confirmer"
         android:textColorHint="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/passwordET" />
+        app:layout_constraintBottom_toTopOf="@+id/registerBtn"
+        app:layout_constraintEnd_toStartOf="@+id/left_guideline2"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/left_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/tilPassword"
+        app:startIconDrawable="@drawable/ic_baseline_lock_32"
+        app:startIconTint="@color/white">
 
-    <Button
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPasswordConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/roboto"
+            android:inputType="textPassword"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/registerBtn"
-        android:layout_width="350dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="28dp"
-        android:background="@drawable/login_background"
-        android:fontFamily="@font/roboto"
-        android:inputType="textPersonName"
-        android:text="S'inscrire"
+        android:layout_width="0dp"
+        android:layout_height="75dp"
         android:focusable="false"
+        android:fontFamily="@font/roboto"
+        app:cornerRadius="3dp"
+        android:inputType="textPersonName"
+        android:text="Créer un compte"
         android:textColor="@color/white"
         android:textSize="19dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.491"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/passwordConfirmationET" />
+        android:layout_marginBottom="10dp"
+        app:layout_constraintBottom_toTopOf="@+id/loginBtn"
+        app:layout_constraintEnd_toEndOf="@id/left_guideline2"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@id/left_guideline" />
 
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="68dp"
-        android:layout_marginTop="44dp"
-        android:fontFamily="@font/roboto"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/loginBtn"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        app:strokeWidth="3dp"
+        app:cornerRadius="3dp"
+        app:strokeColor="@color/white"
+        android:layout_width="0dp"
+        android:layout_height="75dp"
         android:focusable="false"
-        android:text="Déjà un compte?"
-        android:textColor="#AFFF"
-        android:textSize="20dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/registerBtn" />
-
-    <TextView
-        android:id="@+id/goSignInTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="44dp"
         android:fontFamily="@font/roboto"
-        android:text="Connecte-toi"
-        android:focusable="false"
-        android:textColor="@color/orange"
-        android:textSize="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.045"
-        app:layout_constraintStart_toEndOf="@+id/textView3"
-        app:layout_constraintTop_toBottomOf="@+id/registerBtn" />
-
-
-
+        android:inputType="textPersonName"
+        android:maxLines="2"
+        android:singleLine="false"
+        android:text="J'ai déjà un compte"
+        android:textColor="@color/white"
+        android:textSize="19dp"
+        app:layout_constraintBottom_toTopOf="@+id/left_guideline3"
+        app:layout_constraintEnd_toEndOf="@id/left_guideline2"
+        app:layout_constraintStart_toStartOf="@id/left_guideline" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

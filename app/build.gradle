@@ -79,7 +79,6 @@ dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
 
 
-
     //Anko
     def ankoVersion = "0.10.8"
     implementation "org.jetbrains.anko:anko:$ankoVersion"
