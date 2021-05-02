@@ -9,14 +9,15 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.tasks.await
+import timber.log.Timber
 import javax.inject.Inject
 
 
 interface AuthRepository {
     fun getCurrentUser(): SwellyUser?
     fun createUser(userEmail: String, userPassword: String): Flow<AuthResult?>
-    fun loginUserEmail(userEmail: String, userPassword: String): Flow<SwellyUser?>
-    fun logOut(): Flow<Unit>
+    suspend fun loginUserEmail(userEmail: String, userPassword: String): SwellyUser?
+    suspend fun logOut(): Unit
 }
 
 class DefaultAuthRepository @Inject constructor(
@@ -51,24 +52,23 @@ class DefaultAuthRepository @Inject constructor(
         }
     }
 
-    override fun loginUserEmail(userEmail: String, userPassword: String): Flow<SwellyUser?> = flow {
-        try {
-            firebaseAuth.signInWithEmailAndPassword(
+    override suspend fun loginUserEmail(userEmail: String, userPassword: String): SwellyUser? {
+        return try {
+            val authResult = firebaseAuth.signInWithEmailAndPassword(
                 userEmail,
                 userPassword
             ).await()
-            val firebaseUser = getCurrentUser()!!
-            val swellyUser =
-                SwellyUser(firebaseUser.uid, firebaseUser.name, firebaseUser.photoUrl)
-            emit(swellyUser)
+            val firebaseUser = authResult.user!!
+            SwellyUser(firebaseUser.uid, firebaseUser.displayName, firebaseUser.photoUrl)
         } catch (e: Exception) {
-            emit(null)
+            Timber.e(e)
+            null
         }
     }
 
-    override fun logOut(): Flow<Unit> = flow {
-        emit(firebaseAuth.signOut())
-    }
+
+    override suspend fun logOut() = (firebaseAuth.signOut())
+
 
 
 }

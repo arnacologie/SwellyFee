@@ -5,6 +5,7 @@
     android:id="@+id/loginLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:visibility="visible"
     tools:context=".ui.auth.view.LoginActivity">
 
 
@@ -110,6 +111,7 @@
         android:background="@drawable/rounded_cornes"
         android:hint="Mot de passe"
         android:textColorHint="@color/white"
+        app:passwordToggleEnabled="true"
         app:layout_constraintEnd_toStartOf="@+id/right_guideline"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="@+id/left_guideline"
@@ -123,7 +125,8 @@
             android:layout_height="match_parent"
             android:background="@android:color/transparent"
             android:fontFamily="@font/roboto"
-            android:inputType="textEmailAddress"
+            android:inputType="textPassword"
+            android:ems="15"
             android:textColor="@color/white"
             android:textColorHint="@color/white" />
 
@@ -136,8 +139,8 @@
         android:layout_height="wrap_content"
         android:focusable="false"
         android:text="Mot de passe oublié"
-        android:textSize="16sp"
         android:textColor="#AFFF"
+        android:textSize="16sp"
         app:layout_constraintEnd_toStartOf="@+id/right_guideline"
         app:layout_constraintTop_toBottomOf="@id/tilPassword" />
 
@@ -147,12 +150,12 @@
         android:layout_height="75dp"
         android:layout_marginBottom="10dp"
         android:focusable="false"
-        app:cornerRadius="3dp"
         android:fontFamily="@font/roboto"
         android:text="Connexion"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="19dp"
+        app:cornerRadius="3dp"
         app:layout_constraintBottom_toTopOf="@+id/btnRegister"
         app:layout_constraintEnd_toStartOf="@+id/right_guideline"
         app:layout_constraintHorizontal_bias="1.0"
@@ -161,21 +164,33 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnRegister"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        app:strokeColor="@color/white"
-        app:strokeWidth="3dp"
         android:layout_width="0dp"
         android:layout_height="75dp"
         android:focusable="false"
-        app:cornerRadius="3dp"
         android:fontFamily="@font/roboto"
-        android:text="Créer un compte"
+        android:text="Je n'ai pas de compte"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="19dp"
+        app:cornerRadius="3dp"
         app:layout_constraintBottom_toTopOf="@id/bottom_horizontal_guideline"
         app:layout_constraintEnd_toStartOf="@+id/right_guideline"
         app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="@+id/left_guideline" />
+        app:layout_constraintStart_toStartOf="@+id/left_guideline"
+        app:strokeColor="@color/white"
+        app:strokeWidth="3dp" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

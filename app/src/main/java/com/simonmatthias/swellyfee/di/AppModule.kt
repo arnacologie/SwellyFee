@@ -32,6 +32,10 @@ object AppModule {
 
     @Singleton
     @Provides
+    fun provideImageStorageRepository(): ImageStorageRepository = DefaultImageStorageRepository()
+
+    @Singleton
+    @Provides
     fun providePlacesRepository(
         @ApplicationContext applicationContext: Context
     ): PlacesRepository = DefaultPlacesRepository(

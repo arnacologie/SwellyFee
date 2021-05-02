@@ -4,17 +4,26 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.viewbinding.ViewBinding
 
-abstract class BaseActivity<B : ViewBinding> : AppCompatActivity() {
+abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
 
-    lateinit var binding: B
+    private var _binding: ViewBinding? = null
+
+    @Suppress("UNCHECKED_CAST")
+    protected val binding: VB
+        get() = _binding as VB
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = getViewBinding()
+        _binding = getViewBinding()
         setContentView(binding.root)
     }
 
-    abstract fun getViewBinding(): B
+    abstract fun getViewBinding(): VB
+
+    override fun onDestroy() {
+        super.onDestroy()
+        _binding = null
+    }
 
 }

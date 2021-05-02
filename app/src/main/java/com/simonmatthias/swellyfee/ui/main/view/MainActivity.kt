@@ -2,49 +2,50 @@ package com.simonmatthias.swellyfee.ui.main.view
 
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.simonmatthias.swellyfee.R
 import com.simonmatthias.swellyfee.databinding.ActivityMainBinding
 import com.simonmatthias.swellyfee.ui.auth.view.LoginActivity
 import com.simonmatthias.swellyfee.ui.base.BaseActivity
-import com.simonmatthias.swellyfee.ui.main.viewmodel.AuthUiState
 import com.simonmatthias.swellyfee.ui.main.viewmodel.AuthViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collect
-import org.jetbrains.anko.clearTask
-import org.jetbrains.anko.clearTop
-import org.jetbrains.anko.intentFor
-import org.jetbrains.anko.newTask
+import org.jetbrains.anko.*
 
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     override fun getViewBinding() = ActivityMainBinding.inflate(layoutInflater)
-    private val authViewModel : AuthViewModel by viewModels()
+    private val authViewModel: AuthViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTheme(R.style.Theme_SwellyFee)
 
-        binding.btnAuth.setOnClickListener {
-            startActivity(intentFor<LoginActivity>().newTask().clearTask().clearTop())
+        binding.btnLogOut.setOnClickListener {
+            authViewModel.logOut()
         }
 
         lifecycleScope.launchWhenStarted {
-            authViewModel.authState.collect{ event ->
-                when(event){
-                    is AuthUiState.Connected -> Unit
+            authViewModel.authState.collect { event ->
+                when (event) {
+                    is AuthViewModel.AuthUiState.Loading -> {
+                        binding.progressBar2.isVisible = true
+                    }
+                    is AuthViewModel.AuthUiState.Connected -> {
+                        binding.progressBar2.isVisible = false
+                    }
                     else -> {
-                        startActivity(intentFor<LoginActivity>().newTask().clearTask())
+                        startActivity<LoginActivity>()
                         finish()
+
                     }
                 }
             }
         }
     }
-
 
 
     /*override fun render(swellyState: SwellyState) {
